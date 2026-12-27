@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sacred Light — 30 Seconds of Stillness for the 2026 Mind</title>
+  <meta name="description" content="Pause. Breathe. Remember your own peace. Daily 30-second meditation resets, Agni Trataka, Tamil & Vedic wisdom, Bhagavad Gita, Bible, Quran, Buddha & Mahakavi Bharathiyar." />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sacredlight-cloud.github.io/" />
+  <meta property="og:title" content="Sacred Light — 30 Seconds of Stillness" />
+  <meta property="og:description" content="A quiet sanctuary for the distracted 2026 mind. Try our interactive 30-second breathing & Agni flame reset, Krishna stories, and daily universal wisdom." />
+  <meta property="og:image" content="https://sacredlight-cloud.github.io/images/og-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0B1026" />
+
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Serif+Tamil:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Fireflies Background -->
+  <canvas id="fireflyCanvas" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-lockup" aria-label="Sacred Light Home">
+        <img src="images/logo.png" alt="Sacred Light Lotus Diya Logo" class="brand-logo" width="40" height="40" />
+        <div class="brand-text">
+          <span class="brand-name">SACRED LIGHT</span>
+          <span class="brand-sub">Stillness Sanctuary • 2026</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#sanctuary">30s Reset</a>
+        <a href="#krishna-story">Krishna Story</a>
+        <a href="#wisdom">Daily Wisdom</a>
+        <a href="#pillars">5 Pillars</a>
+        <a href="#gallery">Posts</a>
+      </nav>
+
+      <a href="#sanctuary" class="btn btn-gold btn-sm">Breathe Now</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="hero-emblem-wrap">
+          <div class="emblem-halo" aria-hidden="true"></div>
+          <img src="images/logo.png" alt="Sacred Light Emblem" class="hero-logo" width="96" height="96" />
+        </div>
+
+        <p class="eyebrow">✦ A QUIET SANCTUARY FOR THE DISTRACTED 2026 MIND ✦</p>
+        <h1 class="hero-title">Pause. Breathe.<br /><span class="text-gold">Remember your own peace.</span></h1>
+        <p class="hero-subtitle">
+          In a world of endless scrolling and evening anxiety, we bring timeless spiritual wisdom —
+          <strong>Brahma Muhurtham, Agni, Bharathiyar, Gita, Bible, Quran &amp; Buddha</strong> —
+          into calm, 30-second daily resets.
+        </p>
+
+        <!-- Primary Link-in-Bio Action Buttons -->
+        <div class="hero-actions">
+          <a href="#sanctuary" class="btn btn-gold btn-lg">
+            <span class="btn-icon" aria-hidden="true">🪔</span>
+            Try the 30-Second Reset
+          </a>
+          <a href="https://www.instagram.com/sacredlight7337/" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-lg">
+            <svg class="social-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+            Instagram @sacredlight7337
+          </a>
+          <a href="https://www.youtube.com/@sacredlight5855" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-lg">
+            <svg class="social-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><polygon points="10,9.2 15.6,12 10,14.8" fill="currentColor" stroke="none"/></svg>
+            YouTube @sacredlight5855
+          </a>
+        </div>
+
+        <!-- Live Sacred Clock Strip -->
+        <div class="sacred-clock-bar" id="sacredClockBar">
+          <div class="clock-pulse" aria-hidden="true"></div>
+          <div class="clock-info">
+            <span class="clock-badge" id="clockWindowName">Loading Sacred Window…</span>
+            <span class="clock-time" id="clockLocalTime"></span>
+          </div>
+          <p class="clock-tip" id="clockTip">Take one slow breath before your next screen tap.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 30-Second Sanctuary -->
+    <section id="sanctuary" class="section sanctuary-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">PILLAR 5 • LIVE INTERACTIVE PRACTICE</p>
+          <h2>The 30-Second Sanctuary</h2>
+          <p class="section-desc">
+            Feeling overwhelmed right now? Put down your rush for just 30 seconds. Choose a guided
+            <strong>4-4-6 Nervous System Breath</strong> or <strong>Agni Trataka (Sacred Flame Focus)</strong>.
+          </p>
+        </div>
+
+        <div class="sanctuary-card">
+          <div class="mode-switch" role="tablist" aria-label="Meditation Mode">
+            <button type="button" class="mode-btn active" data-mode="breath" role="tab" aria-selected="true">
+              🌬️ 4-4-6 Calm Breath
+            </button>
+            <button type="button" class="mode-btn" data-mode="agni" role="tab" aria-selected="false">
+              🪔 Agni Flame Focus
+            </button>
+          </div>
+
+          <div class="orb-stage" id="orbStage">
+            <div class="breath-ring ring-outer" id="ringOuter"></div>
+            <div class="breath-ring ring-inner" id="ringInner"></div>
+
+            <!-- Diya Flame Graphic -->
+            <div class="diya-center" id="diyaCenter">
+              <div class="flame-halo"></div>
+              <div class="flame-drop">
+                <div class="flame-core"></div>
+              </div>
+              <div class="diya-bowl"></div>
+            </div>
+
+            <div class="orb-overlay">
+              <div class="phase-label" id="phaseLabel">Ready to Exhale</div>
+              <div class="timer-readout" id="timerReadout">30s</div>
+            </div>
+          </div>
+
+          <p class="guidance-line" id="guidanceLine">
+            Tap begin. Relax your shoulders and let your eyes soften on the golden light.
+          </p>
+
+          <div class="sanctuary-controls">
+            <button type="button" id="startResetBtn" class="btn btn-gold">
+              Begin 30-Second Reset
+            </button>
+            <button type="button" id="soundToggleBtn" class="btn btn-outline" aria-pressed="true">
+              🔔 Singing Bowl: On
+            </button>
+          </div>
+          <p class="sanctuary-footnote">
+            Uses soft gentle Tibetan bowl tones &amp; a 432Hz calm pad generated locally in your browser.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Animated Story Carousel (Krishna & The Boy) -->
+    <section id="krishna-story" class="section story-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">FEATURED ANIMATED SERIES • DAY 5</p>
+          <h2>The Boy Who Couldn't Stop Overthinking</h2>
+          <p class="section-desc">
+            Swipe or tap through our 6-part illustrated conversation between a worried little boy and Krishna at twilight.
+          </p>
+        </div>
+
+        <div class="carousel-layout">
+          <div class="carousel-stage-wrap">
+            <div class="carousel-viewport" id="storyViewport" tabindex="0" aria-label="Krishna and the Boy Story Slides">
+              <div class="carousel-track" id="storyTrack">
+                <figure class="story-slide">
+                  <img src="images/krishna-01.jpg" alt="Slide 1: A worried little boy sitting beside Krishna at dusk by the river" loading="lazy" />
+                </figure>
+                <figure class="story-slide">
+                  <img src="images/krishna-02.jpg" alt="Slide 2: Krishna smiling gently and pointing to the boy's open hands" loading="lazy" />
+                </figure>
+                <figure class="story-slide">
+                  <img src="images/krishna-03.jpg" alt="Slide 3: A river never compares itself to a mountain. It simply flows." loading="lazy" />
+                </figure>
+                <figure class="story-slide">
+                  <img src="images/krishna-04.jpg" alt="Slide 4: Give your whole heart to today's step and leave the result in My hands" loading="lazy" />
+                </figure>
+                <figure class="story-slide">
+                  <img src="images/krishna-05.jpg" alt="Slide 5: One flame ends a thousand years of darkness" loading="lazy" />
+                </figure>
+                <figure class="story-slide">
+                  <img src="images/krishna-06.jpg" alt="Slide 6: Breathe, little one. Walk without fear. You are never walking alone." loading="lazy" />
+                </figure>
+              </div>
+            </div>
+
+            <div class="carousel-nav">
+              <button type="button" class="icon-btn" id="prevSlideBtn" aria-label="Previous slide">←</button>
+              <div class="carousel-dots" id="storyDots" role="tablist" aria-label="Choose slide"></div>
+              <button type="button" class="icon-btn" id="nextSlideBtn" aria-label="Next slide">→</button>
+            </div>
+          </div>
+
+          <div class="story-companion">
+            <span class="slide-badge" id="storyStepBadge">Slide 1 of 6</span>
+            <h3 id="storySlideTitle">The Question Every Mind Asks</h3>
+            <blockquote id="storySlideQuote">
+              “A worried little boy sat beside Krishna at dusk… Why does my mind never stop overthinking?”
+            </blockquote>
+            <p class="story-reflection" id="storySlideReflection">
+              Overthinking isn't a flaw in your mind — it's what happens when you try to live tomorrow before finishing today.
+            </p>
+            <div class="story-cta-row">
+              <a href="https://www.instagram.com/p/DhclQG7oLSE/" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+                Save &amp; Share on Instagram ↗
+              </a>
+              <a href="https://www.youtube.com/@sacredlight5855" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                Watch Reels &amp; Shorts
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Wisdom Generator -->
+    <section id="wisdom" class="section wisdom-section">
+      <div class="container">
+        <div class="wisdom-box">
+          <p class="section-kicker">ONE TRUTH, MANY RIVERS</p>
+          <h2>Receive a Quiet Reminder</h2>
+          <p class="wisdom-source" id="wisdomSource">BHAGAVAD GITA 2.47</p>
+          <p class="wisdom-tamil" id="wisdomTamil" hidden></p>
+          <blockquote class="wisdom-quote" id="wisdomQuote">
+            “Give your whole heart to today’s step — and release the outcome. Peace lives in effort, never in worry.”
+          </blockquote>
+          <p class="wisdom-takeaway" id="wisdomTakeaway">
+            Focus on the 1 faithful action in front of you right now.
+          </p>
+          <div class="wisdom-actions">
+            <button type="button" id="nextWisdomBtn" class="btn btn-gold">
+              ✦ Draw Another Wisdom
+            </button>
+            <button type="button" id="copyWisdomBtn" class="btn btn-outline">
+              Copy to Share
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Five Core Pillars -->
+    <section id="pillars" class="section pillars-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">OUR LIVING KNOWLEDGE VAULT</p>
+          <h2>The Five Pillars of Sacred Light</h2>
+          <p class="section-desc">
+            Timeless ancient practices translated into calm, practical daily rituals for modern life in 2026.
+          </p>
+        </div>
+
+        <div class="pillar-tabs" role="tablist" aria-label="Five Content Pillars">
+          <button type="button" class="pillar-tab active" data-pillar="clock" role="tab" aria-selected="true">1. Sacred Clock</button>
+          <button type="button" class="pillar-tab" data-pillar="being" role="tab" aria-selected="false">2. Agni &amp; Elements</button>
+          <button type="button" class="pillar-tab" data-pillar="rivers" role="tab" aria-selected="false">3. Universal Scriptures</button>
+          <button type="button" class="pillar-tab" data-pillar="bharathiyar" role="tab" aria-selected="false">4. Bharathiyar</button>
+          <button type="button" class="pillar-tab" data-pillar="chakras" role="tab" aria-selected="false">5. 7 Chakras</button>
+        </div>
+
+        <div class="pillar-panel" id="pillarPanel">
+          <!-- Populated dynamically by app.js with crisp default fallback -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Published Posts & Reels Gallery -->
+    <section id="gallery" class="section gallery-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">LIVE ON INSTAGRAM &amp; YOUTUBE</p>
+          <h2>Latest Sanctuary Posts &amp; Reels</h2>
+          <p class="section-desc">
+            Tap any card to watch, save, or send peace to someone who needs it today.
+          </p>
+        </div>
+
+        <div class="gallery-filters" role="group" aria-label="Filter posts">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="video">Reels &amp; Shorts</button>
+          <button type="button" class="filter-btn" data-filter="quote">Quote Cards</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <a href="https://www.instagram.com/p/DhclQG7oLSE/" target="_blank" rel="noopener noreferrer" class="post-card" data-type="quote">
+            <div class="post-thumb">
+              <img src="images/krishna-01.jpg" alt="Krishna and the worried boy 6-slide story" loading="lazy" />
+              <span class="post-tag">6-Slide Story</span>
+            </div>
+            <div class="post-meta">
+              <h3>Krishna &amp; The Overthinking Boy</h3>
+              <span>Read on Instagram ↗</span>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/reel/DhQNY-MPj9s/" target="_blank" rel="noopener noreferrer" class="post-card" data-type="video">
+            <div class="post-thumb">
+              <img src="images/post-brahma-reel.jpg" alt="Brahma Muhurtham 48-minute morning reset Reel" loading="lazy" />
+              <span class="post-tag tag-gold">Reel &amp; Short</span>
+            </div>
+            <div class="post-meta">
+              <h3>Brahma Muhurtham — The 48-Min Reset</h3>
+              <span>Watch on Instagram ↗</span>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/p/DhaKlltJcyD/" target="_blank" rel="noopener noreferrer" class="post-card" data-type="quote">
+            <div class="post-thumb">
+              <img src="images/post-bharathiyar.jpg" alt="Mahakavi Bharathiyar Achamillai Agni quote" loading="lazy" />
+              <span class="post-tag">Tamil + English</span>
+            </div>
+            <div class="post-meta">
+              <h3>Bharathiyar • Fearless Agni Mind</h3>
+              <span>View on Instagram ↗</span>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/p/DhTBCR9jGv0/" target="_blank" rel="noopener noreferrer" class="post-card" data-type="quote">
+            <div class="post-thumb">
+              <img src="images/post-universal-peace.jpg" alt="Gita, Bible, Quran, and Buddha universal peace quote" loading="lazy" />
+              <span class="post-tag">Universal Truth</span>
+            </div>
+            <div class="post-meta">
+              <h3>Four Sacred Paths, One Cure</h3>
+              <span>View on Instagram ↗</span>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/p/DhaKhH6jNjy/" target="_blank" rel="noopener noreferrer" class="post-card" data-type="quote">
+            <div class="post-thumb">
+              <img src="images/post-2026-reset.jpg" alt="Drop the weight before the new year quote" loading="lazy" />
+              <span class="post-tag">Year-End Reset</span>
+            </div>
+            <div class="post-meta">
+              <h3>Carry the Lesson. Drop the Weight.</h3>
+              <span>View on Instagram ↗</span>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/p/DhVaBGSGg1G/" target="_blank" rel="noopener noreferrer" class="post-card" data-type="quote">
+            <div class="post-thumb">
+              <img src="images/post-christmas-peace.jpg" alt="Presence and peace gift quote" loading="lazy" />
+              <span class="post-tag">Holiday Wisdom</span>
+            </div>
+            <div class="post-meta">
+              <h3>The Best Gift Can’t Be Wrapped</h3>
+              <span>View on Instagram ↗</span>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/p/DhVZiM_jVI-/" target="_blank" rel="noopener noreferrer" class="post-card" data-type="quote">
+            <div class="post-thumb">
+              <img src="images/post-healing-2026.jpg" alt="You didn't fall behind this year healing quote" loading="lazy" />
+              <span class="post-tag">Anxiety Relief</span>
+            </div>
+            <div class="post-meta">
+              <h3>You Didn’t Fall Behind This Year</h3>
+              <span>View on Instagram ↗</span>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/p/DhP4tnZvxfG/" target="_blank" rel="noopener noreferrer" class="post-card" data-type="quote">
+            <div class="post-thumb">
+              <img src="images/post-gita.jpg" alt="Bhagavad Gita 2.47 peace quote card" loading="lazy" />
+              <span class="post-tag">Day 1 Classic</span>
+            </div>
+            <div class="post-meta">
+              <h3>Bhagavad Gita 2.47 • Action Over Worry</h3>
+              <span>View on Instagram ↗</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2026 Digital Sanctuary Kit Preview (Monetization Ready) -->
+    <section id="kit" class="section kit-section">
+      <div class="container">
+        <div class="kit-card">
+          <div class="kit-copy">
+            <p class="section-kicker">COMING SOON • DIGITAL SANCTUARY</p>
+            <h2>The 2026 Digital Sanctuary Kit</h2>
+            <p>
+              Take stillness offline. A calm printable &amp; mobile bundle crafted for busy minds starting fresh in 2027:
+            </p>
+            <ul class="kit-list">
+              <li>✦ <strong>Brahma Muhurtham 48-Min Morning Tracker</strong> &amp; 6 PM Sayaratchai Checklist</li>
+              <li>✦ <strong>30-Day Anxiety Reset Journal</strong> (Gita • Bible • Quran • Buddha • Bharathiyar)</li>
+              <li>✦ <strong>7-Chakra Minimalist Phone Wallpapers</strong> in Twilight Indigo &amp; Agni Gold</li>
+              <li>✦ <strong>5-Minute Guided Audio Bell &amp; Bansuri Flute Pack</strong> (offline MP3)</li>
+            </ul>
+            <div class="kit-actions">
+              <a href="https://www.instagram.com/sacredlight7337/" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+                DM “SANCTUARY” on Instagram for Early Access
+              </a>
+              <a href="https://www.youtube.com/@sacredlight5855" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                Subscribe Free on YouTube
+              </a>
+            </div>
+          </div>
+          <div class="kit-visual">
+            <img src="images/post-krishna-reel.jpg" alt="Sacred Light Animated Cover Preview" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="images/logo.png" alt="Sacred Light" width="44" height="44" />
+        <div>
+          <p class="footer-title">SACRED LIGHT</p>
+          <p class="footer-tagline">Pause. Breathe. Come home to peace.</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://www.youtube.com/@sacredlight5855" target="_blank" rel="noopener noreferrer">YouTube (@sacredlight5855)</a>
+        <a href="https://www.instagram.com/sacredlight7337/" target="_blank" rel="noopener noreferrer">Instagram (@sacredlight7337)</a>
+        <a href="#sanctuary">30-Second Reset</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>ॐ असतो மா சத் கமய • தமஸோ மா ஜ்யோதிர் கமய — Lead us from darkness into light.</p>
+      <p>© 2026 Sacred Light. Built with calm intention.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
