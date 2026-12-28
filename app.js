@@ -337,6 +337,48 @@
      4. Multi-Series Interactive Krishna Story Viewer (Day 6 Anime + Day 5)
      ------------------------------------------------------------------------ */
   const storySeries = {
+    buddha2026: {
+      heading: "A 2026 Girl Talking With The Buddha",
+      desc: "Swipe through our 5-part twilight anime conversation about phone exhaustion, replaying hurt, and finding peace right now.",
+      igUrl: "https://www.instagram.com/p/DhfgTE5Ccf_/",
+      slides: [
+        {
+          img: "images/buddha2026-01.jpg",
+          alt: "Slide 1: A tired 2026 girl on a rooftop talking with the Buddha",
+          title: "“Buddha… Why Am I So Tired?”",
+          quote: "“Buddha… why am I so tired even when I did nothing?”",
+          reflection: "She sat on the quiet rooftop with her glowing phone. What He answered speaks to every distracted 2026 mind.",
+        },
+        {
+          img: "images/buddha2026-02.jpg",
+          alt: "Slide 2: Your body rested, but your mind ran 100 miles",
+          title: "The Hidden Screen Exhaustion",
+          quote: "“Your body rested… but your mind ran 100 miles. You watched 50 other lives before checking on your own heart.”",
+          reflection: "Mental fatigue rarely comes from physical work — it comes from endless scrolling and silent comparison.",
+        },
+        {
+          img: "images/buddha2026-03.jpg",
+          alt: "Slide 3: Pain happens once. Replaying it keeps it alive.",
+          title: "Release the Fire That Burned You",
+          quote: "“Pain happens once. Replaying it keeps it alive. You cannot heal your hands while still holding the fire.”",
+          reflection: "Letting go isn’t forgetting — it’s choosing not to wound yourself a second time tonight.",
+        },
+        {
+          img: "images/buddha2026-04.jpg",
+          alt: "Slide 4: Turn off the noise. Feel one slow breath.",
+          title: "Peace Lives in This Second",
+          quote: "“Turn off the noise. Feel one slow breath. Peace isn’t waiting in 2027 — it lives right here.”",
+          reflection: "Put the phone face-down for five minutes and let your nervous system remember what silence feels like.",
+        },
+        {
+          img: "images/buddha2026-05.jpg",
+          alt: "Slide 5: Be gentle with yourself. You are already enough.",
+          title: "Come Home to Yourself",
+          quote: "“Be gentle with yourself. You are already enough.”",
+          reflection: "Save this story for the nights you feel drained — and share it with someone who needs rest tonight.",
+        },
+      ],
+    },
     gita2027: {
       heading: "5 Bhagavad Gita Lessons to Carry Into 2027",
       desc: "Swipe through our 6-part Attack-on-Titan-style anime Krishna series — built to help you enter 2027 calm, sharp, and fearless.",
@@ -451,7 +493,7 @@
   const prevSlideBtn = document.getElementById("prevSlideBtn");
   const nextSlideBtn = document.getElementById("nextSlideBtn");
 
-  let activeSeriesKey = "gita2027";
+  let activeSeriesKey = "buddha2026";
   let slideIndex = 0;
 
   function loadSeries(key) {
@@ -529,7 +571,7 @@
     }
   }, { passive: true });
 
-  loadSeries("gita2027");
+  loadSeries("buddha2026");
 
   /* ------------------------------------------------------------------------
      5. Daily Wisdom Card Generator + 1-Click Share Copy
