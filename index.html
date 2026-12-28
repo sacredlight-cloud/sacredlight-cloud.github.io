@@ -157,39 +157,31 @@
       </div>
     </section>
 
-    <!-- Featured Animated Story Carousel (Krishna & The Boy) -->
+    <!-- Featured Animated Story Carousels -->
     <section id="krishna-story" class="section story-section">
       <div class="container">
         <div class="section-head">
-          <p class="section-kicker">FEATURED ANIMATED SERIES • DAY 5</p>
-          <h2>The Boy Who Couldn't Stop Overthinking</h2>
-          <p class="section-desc">
-            Swipe or tap through our 6-part illustrated conversation between a worried little boy and Krishna at twilight.
+          <p class="section-kicker">FEATURED ANIMATED SERIES • DAY 5 &amp; DAY 6</p>
+          <h2 id="storySeriesHeading">5 Bhagavad Gita Lessons to Carry Into 2027</h2>
+          <p class="section-desc" id="storySeriesDesc">
+            Swipe through our 6-part Attack-on-Titan-style anime Krishna series — or switch to our Krishna &amp; The Boy story below.
           </p>
+        </div>
+
+        <div class="series-switch" role="tablist" aria-label="Choose Animated Series">
+          <button type="button" class="series-btn active" data-series="gita2027" role="tab" aria-selected="true">
+            ⚔️ 5 Gita Lessons for 2027 (Anime)
+          </button>
+          <button type="button" class="series-btn" data-series="krishnaBoy" role="tab" aria-selected="false">
+            🪔 Krishna &amp; The Overthinking Boy
+          </button>
         </div>
 
         <div class="carousel-layout">
           <div class="carousel-stage-wrap">
-            <div class="carousel-viewport" id="storyViewport" tabindex="0" aria-label="Krishna and the Boy Story Slides">
+            <div class="carousel-viewport" id="storyViewport" tabindex="0" aria-label="Animated Krishna Story Slides">
               <div class="carousel-track" id="storyTrack">
-                <figure class="story-slide">
-                  <img src="images/krishna-01.jpg" alt="Slide 1: A worried little boy sitting beside Krishna at dusk by the river" loading="lazy" />
-                </figure>
-                <figure class="story-slide">
-                  <img src="images/krishna-02.jpg" alt="Slide 2: Krishna smiling gently and pointing to the boy's open hands" loading="lazy" />
-                </figure>
-                <figure class="story-slide">
-                  <img src="images/krishna-03.jpg" alt="Slide 3: A river never compares itself to a mountain. It simply flows." loading="lazy" />
-                </figure>
-                <figure class="story-slide">
-                  <img src="images/krishna-04.jpg" alt="Slide 4: Give your whole heart to today's step and leave the result in My hands" loading="lazy" />
-                </figure>
-                <figure class="story-slide">
-                  <img src="images/krishna-05.jpg" alt="Slide 5: One flame ends a thousand years of darkness" loading="lazy" />
-                </figure>
-                <figure class="story-slide">
-                  <img src="images/krishna-06.jpg" alt="Slide 6: Breathe, little one. Walk without fear. You are never walking alone." loading="lazy" />
-                </figure>
+                <!-- Slides populated dynamically by app.js -->
               </div>
             </div>
 
@@ -202,19 +194,19 @@
 
           <div class="story-companion">
             <span class="slide-badge" id="storyStepBadge">Slide 1 of 6</span>
-            <h3 id="storySlideTitle">The Question Every Mind Asks</h3>
+            <h3 id="storySlideTitle">5 Gita Lessons to Carry Into 2027</h3>
             <blockquote id="storySlideQuote">
-              “A worried little boy sat beside Krishna at dusk… Why does my mind never stop overthinking?”
+              “Leave the heavy noise of 2026 behind. Enter 2027 calm, sharp, and fearless.”
             </blockquote>
             <p class="story-reflection" id="storySlideReflection">
-              Overthinking isn't a flaw in your mind — it's what happens when you try to live tomorrow before finishing today.
+              Swipe through all 6 continuous anime scenes to carry timeless Bhagavad Gita clarity into the new year.
             </p>
             <div class="story-cta-row">
-              <a href="https://www.instagram.com/p/DhclQG7oLSE/" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+              <a id="storyIgLink" href="https://www.instagram.com/p/DheVZ-Cj8Rn/" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
                 Save &amp; Share on Instagram ↗
               </a>
-              <a href="https://www.youtube.com/@sacredlight5855" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-                Watch Reels &amp; Shorts
+              <a href="https://www.instagram.com/reel/DhdTJxmvkO_/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                Watch Krishna Reel ↗
               </a>
             </div>
           </div>
@@ -291,6 +283,28 @@
         </div>
 
         <div class="gallery-grid" id="galleryGrid">
+          <a href="https://www.instagram.com/p/DheVZ-Cj8Rn/" target="_blank" rel="noopener noreferrer" class="post-card" data-type="quote">
+            <div class="post-thumb">
+              <img src="images/gita2027-01.jpg" alt="5 Bhagavad Gita Lessons to Carry Into 2027 anime carousel" loading="lazy" />
+              <span class="post-tag tag-gold">New • 6-Slide Anime</span>
+            </div>
+            <div class="post-meta">
+              <h3>5 Gita Lessons to Carry Into 2027</h3>
+              <span>Read on Instagram ↗</span>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/reel/DhdTJxmvkO_/" target="_blank" rel="noopener noreferrer" class="post-card" data-type="video">
+            <div class="post-thumb">
+              <img src="images/post-krishna-reel.jpg" alt="Krishna and the worried boy animated Reel" loading="lazy" />
+              <span class="post-tag tag-gold">New • Animated Reel</span>
+            </div>
+            <div class="post-meta">
+              <h3>What Krishna Told a Worried Boy</h3>
+              <span>Watch Reel on Instagram ↗</span>
+            </div>
+          </a>
+
           <a href="https://www.instagram.com/p/DhclQG7oLSE/" target="_blank" rel="noopener noreferrer" class="post-card" data-type="quote">
             <div class="post-thumb">
               <img src="images/krishna-01.jpg" alt="Krishna and the worried boy 6-slide story" loading="lazy" />

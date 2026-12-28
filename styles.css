@@ -617,6 +617,38 @@ a {
 }
 
 /* Krishna Story Carousel */
+.series-switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.series-btn {
+  border: 1px solid var(--border-soft);
+  background: rgba(18, 25, 54, 0.65);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 10px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.series-btn:hover {
+  border-color: var(--border-gold);
+  color: var(--parchment);
+}
+
+.series-btn.active {
+  background: linear-gradient(135deg, rgba(245, 199, 107, 0.24), rgba(232, 141, 79, 0.16));
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
 .carousel-layout {
   display: grid;
   grid-template-columns: minmax(0, 420px) minmax(0, 1fr);

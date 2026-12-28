@@ -334,40 +334,108 @@
   });
 
   /* ------------------------------------------------------------------------
-     4. Krishna & The Boy 6-Slide Interactive Story Viewer
+     4. Multi-Series Interactive Krishna Story Viewer (Day 6 Anime + Day 5)
      ------------------------------------------------------------------------ */
-  const storySlidesData = [
-    {
-      title: "The Question Every Mind Asks",
-      quote: "“A worried little boy sat beside Krishna at dusk… Why does my mind never stop overthinking?”",
-      reflection: "Overthinking isn’t a flaw — it’s what happens when your heart tries to live tomorrow before finishing today.",
+  const storySeries = {
+    gita2027: {
+      heading: "5 Bhagavad Gita Lessons to Carry Into 2027",
+      desc: "Swipe through our 6-part Attack-on-Titan-style anime Krishna series — built to help you enter 2027 calm, sharp, and fearless.",
+      igUrl: "https://www.instagram.com/p/DheVZ-Cj8Rn/",
+      slides: [
+        {
+          img: "images/gita2027-01.jpg",
+          alt: "Slide 1: 5 Bhagavad Gita Lessons to Carry Into 2027 cover",
+          title: "Enter 2027 Calm, Sharp & Fearless",
+          quote: "“Leave the heavy noise of 2026 behind. Carry timeless Bhagavad Gita clarity into 2027.”",
+          reflection: "Three days remain in 2026. Before chasing new goals, upgrade the mind carrying them.",
+        },
+        {
+          img: "images/gita2027-02.jpg",
+          alt: "Slide 2: Lesson 1 Gita 2.47 — Give 100% to Today, Drop the Worry",
+          title: "Lesson 01 • Gita 2.47 — Drop the Outcome Worry",
+          quote: "“Give 100% to today. You didn’t burn out from hard work — you burned out chasing results you can’t control.”",
+          reflection: "Pour everything into the honest step right in front of you, and let go of the scoreboard.",
+        },
+        {
+          img: "images/gita2027-03.jpg",
+          alt: "Slide 3: Lesson 2 Gita 6.5 — Train Your Mind or It Will Break You",
+          title: "Lesson 02 • Gita 6.5 — Master Your Mind",
+          quote: "“Your mind is your greatest ally or your worst enemy. In 2027, stop letting every bad mood run your life.”",
+          reflection: "Five quiet minutes of breath every morning trains your mind to serve you instead of sabotage you.",
+        },
+        {
+          img: "images/gita2027-04.jpg",
+          alt: "Slide 4: Lesson 3 Gita 2.48 — Stay Unshaken in Wins & Losses",
+          title: "Lesson 03 • Gita 2.48 — Calm in the Storm",
+          quote: "“Real strength isn’t loud. It’s staying completely calm while the storm hits.”",
+          reflection: "Don’t break when you lose, and don’t lose yourself when you win. Equanimity is unstoppable power.",
+        },
+        {
+          img: "images/gita2027-05.jpg",
+          alt: "Slide 5: Lesson 4 Gita 3.35 — Stop Copying Someone Else's 2027",
+          title: "Lesson 04 • Gita 3.35 — Walk Your Own Path",
+          quote: "“Better to walk your own messy path with honesty than live a ‘perfect’ life made for someone else.”",
+          reflection: "Unfollow comparison in 2027. Your unique rhythm is the ridge meant for your feet.",
+        },
+        {
+          img: "images/gita2027-06.jpg",
+          alt: "Slide 6: Lesson 5 Gita 18.66 — Walk Into 2027 Without Fear",
+          title: "Lesson 05 • Gita 18.66 — Walk Without Fear",
+          quote: "“Carry the lessons of 2026. Drop the guilt. Do your part — you are never walking alone.”",
+          reflection: "Save this series to reread on January 1st — and share it with someone stepping into a fresh chapter.",
+        },
+      ],
     },
-    {
-      title: "Look Down at Your Open Hands",
-      quote: "“Krishna smiled gently and pointed to the boy’s hands… Are you holding today — or trying to carry next year?”",
-      reflection: "Your hands are strong enough for today’s work. Anxiety only begins when we try to lift ten future months at once.",
+    krishnaBoy: {
+      heading: "The Boy Who Couldn't Stop Overthinking",
+      desc: "Swipe or tap through our 6-part illustrated conversation between a worried little boy and Krishna at twilight.",
+      igUrl: "https://www.instagram.com/p/DhclQG7oLSE/",
+      slides: [
+        {
+          img: "images/krishna-01.jpg",
+          alt: "Slide 1: A worried little boy sitting beside Krishna at dusk by the river",
+          title: "The Question Every Mind Asks",
+          quote: "“A worried little boy sat beside Krishna at dusk… Why does my mind never stop overthinking?”",
+          reflection: "Overthinking isn’t a flaw — it’s what happens when your heart tries to live tomorrow before finishing today.",
+        },
+        {
+          img: "images/krishna-02.jpg",
+          alt: "Slide 2: Krishna smiling gently and pointing to the boy's open hands",
+          title: "Look Down at Your Open Hands",
+          quote: "“Krishna smiled gently and pointed to the boy’s hands… Are you holding today — or trying to carry next year?”",
+          reflection: "Your hands are strong enough for today’s work. Anxiety only begins when we try to lift ten future months at once.",
+        },
+        {
+          img: "images/krishna-03.jpg",
+          alt: "Slide 3: A river never compares itself to a mountain. It simply flows.",
+          title: "The Secret of the River",
+          quote: "“A river never compares itself to a mountain. It simply flows.”",
+          reflection: "Scrolling makes everyone else look ahead of you. Comparison steals joy; your own steady pace brings peace.",
+        },
+        {
+          img: "images/krishna-04.jpg",
+          alt: "Slide 4: Give your whole heart to today's step and leave the result in My hands",
+          title: "Action Without Anxiety (Gita 2.47)",
+          quote: "“Give your whole heart to today’s step — and leave the result in My hands.”",
+          reflection: "Pour love and focus into what you can do today. Surrender the worry of outcomes you cannot force.",
+        },
+        {
+          img: "images/krishna-05.jpg",
+          alt: "Slide 5: One flame ends a thousand years of darkness",
+          title: "One Small Lamp Ends the Dark",
+          quote: "“And what if the road gets dark? Krishna lifted a tiny glowing lamp. One flame ends a thousand years of darkness.”",
+          reflection: "You never need to see the entire journey at once — just one gentle step of light right in front of you.",
+        },
+        {
+          img: "images/krishna-06.jpg",
+          alt: "Slide 6: Breathe, little one. Walk without fear. You are never walking alone.",
+          title: "Walk Without Fear",
+          quote: "“Breathe, little one. Walk without fear. You are never walking alone.”",
+          reflection: "Save this reminder for the nights your mind gets loud. Peace is always one quiet breath away.",
+        },
+      ],
     },
-    {
-      title: "The Secret of the River",
-      quote: "“A river never compares itself to a mountain. It simply flows.”",
-      reflection: "Scrolling makes everyone else look ahead of you. Comparison steals joy; your own steady pace brings peace.",
-    },
-    {
-      title: "Action Without Anxiety (Gita 2.47)",
-      quote: "“Give your whole heart to today’s step — and leave the result in My hands.”",
-      reflection: "Pour love and focus into what you can do today. Surrender the worry of outcomes you cannot force.",
-    },
-    {
-      title: "One Small Lamp Ends the Dark",
-      quote: "“And what if the road gets dark? Krishna lifted a tiny glowing lamp. One flame ends a thousand years of darkness.”",
-      reflection: "You never need to see the entire journey at once — just one gentle step of light right in front of you.",
-    },
-    {
-      title: "Walk Without Fear",
-      quote: "“Breathe, little one. Walk without fear. You are never walking alone.”",
-      reflection: "Save this reminder for the nights your mind gets loud. Peace is always one quiet breath away.",
-    },
-  ];
+  };
 
   const storyTrack = document.getElementById("storyTrack");
   const storyDots = document.getElementById("storyDots");
@@ -376,26 +444,54 @@
   const storySlideTitle = document.getElementById("storySlideTitle");
   const storySlideQuote = document.getElementById("storySlideQuote");
   const storySlideReflection = document.getElementById("storySlideReflection");
+  const storySeriesHeading = document.getElementById("storySeriesHeading");
+  const storySeriesDesc = document.getElementById("storySeriesDesc");
+  const storyIgLink = document.getElementById("storyIgLink");
+  const seriesButtons = document.querySelectorAll(".series-btn");
   const prevSlideBtn = document.getElementById("prevSlideBtn");
   const nextSlideBtn = document.getElementById("nextSlideBtn");
 
+  let activeSeriesKey = "gita2027";
   let slideIndex = 0;
 
-  storySlidesData.forEach((_, idx) => {
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = "dot-btn" + (idx === 0 ? " active" : "");
-    dot.setAttribute("aria-label", `Go to slide ${idx + 1}`);
-    dot.addEventListener("click", () => goToSlide(idx));
-    storyDots.appendChild(dot);
-  });
+  function loadSeries(key) {
+    activeSeriesKey = key;
+    const series = storySeries[key];
+    slideIndex = 0;
+
+    storySeriesHeading.textContent = series.heading;
+    storySeriesDesc.textContent = series.desc;
+    storyIgLink.href = series.igUrl;
+
+    storyTrack.innerHTML = series.slides
+      .map(
+        (s) => `
+        <figure class="story-slide">
+          <img src="${s.img}" alt="${s.alt}" loading="lazy" />
+        </figure>`
+      )
+      .join("");
+
+    storyDots.innerHTML = "";
+    series.slides.forEach((_, idx) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "dot-btn" + (idx === 0 ? " active" : "");
+      dot.setAttribute("aria-label", `Go to slide ${idx + 1}`);
+      dot.addEventListener("click", () => goToSlide(idx));
+      storyDots.appendChild(dot);
+    });
+
+    goToSlide(0);
+  }
 
   function goToSlide(index) {
-    slideIndex = (index + storySlidesData.length) % storySlidesData.length;
+    const slides = storySeries[activeSeriesKey].slides;
+    slideIndex = (index + slides.length) % slides.length;
     storyTrack.style.transform = `translateX(-${slideIndex * 100}%)`;
 
-    const data = storySlidesData[slideIndex];
-    storyStepBadge.textContent = `Slide ${slideIndex + 1} of ${storySlidesData.length}`;
+    const data = slides[slideIndex];
+    storyStepBadge.textContent = `Slide ${slideIndex + 1} of ${slides.length}`;
     storySlideTitle.textContent = data.title;
     storySlideQuote.textContent = data.quote;
     storySlideReflection.textContent = data.reflection;
@@ -404,6 +500,18 @@
       d.classList.toggle("active", i === slideIndex);
     });
   }
+
+  seriesButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      seriesButtons.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      loadSeries(btn.dataset.series);
+    });
+  });
 
   prevSlideBtn.addEventListener("click", () => goToSlide(slideIndex - 1));
   nextSlideBtn.addEventListener("click", () => goToSlide(slideIndex + 1));
@@ -420,6 +528,8 @@
       goToSlide(diff > 0 ? slideIndex + 1 : slideIndex - 1);
     }
   }, { passive: true });
+
+  loadSeries("gita2027");
 
   /* ------------------------------------------------------------------------
      5. Daily Wisdom Card Generator + 1-Click Share Copy
