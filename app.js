@@ -337,6 +337,48 @@
      4. Multi-Series Interactive Krishna Story Viewer (Day 6 Anime + Day 5)
      ------------------------------------------------------------------------ */
   const storySeries = {
+    radhaKrishna: {
+      heading: "Radha × Krishna — Morning Conversation",
+      desc: "Swipe through our 5-part Attack-on-Titan-style anime conversation by the Yamuna on true love, letting go of attachment, and finding calm.",
+      igUrl: "https://www.instagram.com/p/DhhBx9eDAb_/",
+      slides: [
+        {
+          img: "images/radhakrishna-01.jpg",
+          alt: "Slide 1: Radha and Krishna by the misty Yamuna at pre-dawn twilight",
+          title: "“Krishna… Why Does Loving Hurt So Deeply?”",
+          quote: "“Krishna… why does loving someone hurt so deeply?”",
+          reflection: "She asked beside the misty Yamuna at dawn. His answer heals every heavy heart today.",
+        },
+        {
+          img: "images/radhakrishna-02.jpg",
+          alt: "Slide 2: Love never hurts, Radhe. Holding too tight does.",
+          title: "Love vs. Attachment",
+          quote: "“Love never hurts, Radhe. Holding too tight does. When you try to own someone, fear enters — when you love freely, peace stays.”",
+          reflection: "Notice the difference between loving someone with an open palm and clinging out of fear.",
+        },
+        {
+          img: "images/radhakrishna-03.jpg",
+          alt: "Slide 3: A season ends not to break you, but to grow you",
+          title: "When People or Seasons Change",
+          quote: "“A season ends — not to break you, but to grow you. Never beg anyone to stay.”",
+          reflection: "What is truly meant for your soul never needs to be chased or forced.",
+        },
+        {
+          img: "images/radhakrishna-04.jpg",
+          alt: "Slide 4: The love that makes you calmer, stronger, and whole",
+          title: "The Love That Actually Lasts",
+          quote: "“Real love never drains your peace. It makes you calmer, stronger, and brings you closer to yourself.”",
+          reflection: "Peace is the truest sign that a connection is healthy and sacred.",
+        },
+        {
+          img: "images/radhakrishna-05.jpg",
+          alt: "Slide 5: Even when the world grows quiet, I never leave you. Radhe Radhe.",
+          title: "Krishna’s Morning Promise",
+          quote: "“Even when the world grows quiet — I never leave you. Radhe Radhe.”",
+          reflection: "Start your day with a soft, fearless heart — you are never walking alone.",
+        },
+      ],
+    },
     buddha2026: {
       heading: "A 2026 Girl Talking With The Buddha",
       desc: "Swipe through our 5-part twilight anime conversation about phone exhaustion, replaying hurt, and finding peace right now.",
@@ -493,7 +535,7 @@
   const prevSlideBtn = document.getElementById("prevSlideBtn");
   const nextSlideBtn = document.getElementById("nextSlideBtn");
 
-  let activeSeriesKey = "buddha2026";
+  let activeSeriesKey = "radhaKrishna";
   let slideIndex = 0;
 
   function loadSeries(key) {
@@ -571,7 +613,7 @@
     }
   }, { passive: true });
 
-  loadSeries("buddha2026");
+  loadSeries("radhaKrishna");
 
   /* ------------------------------------------------------------------------
      5. Daily Wisdom Card Generator + 1-Click Share Copy
