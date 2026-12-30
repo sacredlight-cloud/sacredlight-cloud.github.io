@@ -4,6 +4,21 @@
 
 (() => {
   /* ------------------------------------------------------------------------
+     0. Subtle Scroll Progress Thread
+     ------------------------------------------------------------------------ */
+  const scrollProgress = document.getElementById("scrollProgress");
+  if (scrollProgress) {
+    const updateProgress = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      scrollProgress.style.width = `${pct}%`;
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  /* ------------------------------------------------------------------------
      1. Ambient Golden Fireflies (Lightweight Canvas)
      ------------------------------------------------------------------------ */
   const canvas = document.getElementById("fireflyCanvas");
@@ -215,15 +230,26 @@
     running = false;
     clearSessionTimers();
     stopCalmPad();
-    orbStage.classList.remove("phase-inhale", "phase-hold", "phase-exhale");
-    orbStage.classList.toggle("mode-agni", currentMode === "agni");
-    timerReadout.textContent = "30s";
-    phaseLabel.textContent = currentMode === "breath" ? "Ready to Exhale" : "Soft Gaze Ready";
-    guidanceLine.textContent =
-      currentMode === "breath"
-        ? "Tap begin. Relax your shoulders and follow the 4-4-6 golden breath."
-        : "Tap begin. Rest your eyes softly on the golden Agni flame without straining.";
-    startResetBtn.textContent = "Begin 30-Second Reset";
+    orbStage.classList.remove("phase-inhale", "phase-hold", "phase-exhale", "mode-agni", "mode-detox");
+    if (currentMode === "agni") orbStage.classList.add("mode-agni");
+    if (currentMode === "detox") orbStage.classList.add("mode-detox");
+
+    const dur = currentMode === "detox" ? 60 : 30;
+    timerReadout.textContent = `${dur}s`;
+
+    if (currentMode === "breath") {
+      phaseLabel.textContent = "Ready to Exhale";
+      guidanceLine.textContent = "Tap begin. Relax your shoulders and follow the 4-4-6 golden breath.";
+      startResetBtn.textContent = "Begin 30-Second Reset";
+    } else if (currentMode === "agni") {
+      phaseLabel.textContent = "Soft Gaze Ready";
+      guidanceLine.textContent = "Tap begin. Rest your eyes softly on the golden Agni flame without straining.";
+      startResetBtn.textContent = "Begin 30-Second Reset";
+    } else {
+      phaseLabel.textContent = "Digital Detox Ready";
+      guidanceLine.textContent = "Tap begin. Look away from notifications for 60 quiet seconds and let your eyes soften.";
+      startResetBtn.textContent = "Begin 60-Second Detox";
+    }
   }
 
   function runBreathSchedule() {
@@ -269,12 +295,34 @@
     });
   }
 
+  function runDetoxSchedule() {
+    orbStage.classList.add("mode-detox");
+    const cues = [
+      { at: 0, phase: "phase-inhale", label: "Look 20 Feet Away", text: "Lift your eyes off the screen toward a window, wall, or distant tree. Soften your focus." },
+      { at: 15000, phase: "phase-hold", label: "Drop Your Shoulders", text: "Unclench your jaw, release your tongue from the roof of your mouth, and let your hands rest open." },
+      { at: 30000, phase: "phase-exhale", label: "Release The Noise", text: "You don’t have to buy, chase, or reply to anything during this quiet minute." },
+      { at: 45000, phase: "phase-inhale", label: "Come Home to Quiet", text: "Take three unhurried breaths. Notice how light your head feels without scrolling." },
+    ];
+
+    cues.forEach((cue) => {
+      const id = setTimeout(() => {
+        if (!running) return;
+        orbStage.classList.remove("phase-inhale", "phase-hold", "phase-exhale");
+        if (cue.phase) orbStage.classList.add(cue.phase);
+        phaseLabel.textContent = cue.label;
+        guidanceLine.textContent = cue.text;
+      }, cue.at);
+      stepTimeoutIds.push(id);
+    });
+  }
+
   function startSession() {
     running = true;
     clearSessionTimers();
     startResetBtn.textContent = "Pause & Reset";
 
-    let secondsLeft = 30;
+    const totalSec = currentMode === "detox" ? 60 : 30;
+    let secondsLeft = totalSec;
     timerReadout.textContent = `${secondsLeft}s`;
 
     playSingingBowl(216, 4.4, 0.14);
@@ -282,8 +330,10 @@
 
     if (currentMode === "breath") {
       runBreathSchedule();
-    } else {
+    } else if (currentMode === "agni") {
       runAgniSchedule();
+    } else {
+      runDetoxSchedule();
     }
 
     countdownId = setInterval(() => {
@@ -297,8 +347,10 @@
         timerReadout.textContent = "✦";
         phaseLabel.textContent = "Peace Restored";
         guidanceLine.textContent =
-          "30 seconds complete. Carry this quiet clarity with you into the rest of your day.";
-        startResetBtn.textContent = "Breathe Again (30s)";
+          totalSec === 60
+            ? "60-second digital detox complete. Your eyes and nervous system thank you."
+            : "30 seconds complete. Carry this quiet clarity with you into the rest of your day.";
+        startResetBtn.textContent = totalSec === 60 ? "Detox Again (60s)" : "Breathe Again (30s)";
       } else {
         timerReadout.textContent = `${secondsLeft}s`;
       }
@@ -334,9 +386,293 @@
   });
 
   /* ------------------------------------------------------------------------
-     4. Multi-Series Interactive Krishna Story Viewer (Day 6 Anime + Day 5)
+     3B. Simple Living & Mental Health Toolkit (Community Requested!)
+     ------------------------------------------------------------------------ */
+  const toolkitTabs = document.querySelectorAll(".toolkit-tab");
+  const toolPanels = document.querySelectorAll(".tool-panel");
+
+  toolkitTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      toolkitTabs.forEach((t) => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      const targetId = `tool-${tab.dataset.tool}`;
+      toolPanels.forEach((panel) => {
+        panel.hidden = panel.id !== targetId;
+      });
+    });
+  });
+
+  // Tool 1: 5-Minute Mind Declutter Checklist (localStorage persisted)
+  const DECLUTTER_KEY = "sacredLight_declutter_v1";
+  const declutterCheckboxes = document.querySelectorAll("#declutterList input[type='checkbox']");
+  const declutterCount = document.getElementById("declutterCount");
+  const declutterBar = document.getElementById("declutterBar");
+  const declutterStatus = document.getElementById("declutterStatus");
+  const resetDeclutterBtn = document.getElementById("resetDeclutterBtn");
+
+  function loadDeclutterState() {
+    try {
+      return JSON.parse(localStorage.getItem(DECLUTTER_KEY) || "{}");
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveDeclutterState(state) {
+    try {
+      localStorage.setItem(DECLUTTER_KEY, JSON.stringify(state));
+    } catch (_) {
+      // Storage disabled
+    }
+  }
+
+  function updateDeclutterUI(playChimeOnFull = false) {
+    const state = {};
+    let checked = 0;
+    const total = declutterCheckboxes.length;
+
+    declutterCheckboxes.forEach((cb) => {
+      state[cb.dataset.key] = cb.checked;
+      cb.closest(".declutter-item").classList.toggle("checked", cb.checked);
+      if (cb.checked) checked += 1;
+    });
+
+    saveDeclutterState(state);
+    const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+    if (declutterCount) declutterCount.textContent = `${checked} / ${total} Lighter`;
+    if (declutterBar) declutterBar.style.width = `${pct}%`;
+
+    if (declutterStatus) {
+      if (checked === 0) {
+        declutterStatus.textContent = "Start with just one small step — peace grows in tiny shifts.";
+      } else if (checked < 3) {
+        declutterStatus.textContent = "Gentle start. Notice how even one silenced distraction creates breathing room.";
+      } else if (checked < total) {
+        declutterStatus.textContent = "Beautiful momentum — your room and nervous system are already feeling lighter.";
+      } else {
+        declutterStatus.textContent = "✦ Full 6/6 Lightness Achieved! Own less, stress less, live deeply today.";
+        if (playChimeOnFull) playSingingBowl(324, 3.8, 0.12);
+      }
+    }
+  }
+
+  if (declutterCheckboxes.length) {
+    const saved = loadDeclutterState();
+    declutterCheckboxes.forEach((cb) => {
+      if (saved[cb.dataset.key]) cb.checked = true;
+      cb.addEventListener("change", () => updateDeclutterUI(true));
+    });
+    updateDeclutterUI(false);
+  }
+
+  if (resetDeclutterBtn) {
+    resetDeclutterBtn.addEventListener("click", () => {
+      declutterCheckboxes.forEach((cb) => {
+        cb.checked = false;
+      });
+      updateDeclutterUI(false);
+      showToast("✦ Checklist cleared for a fresh simple-living day.");
+    });
+  }
+
+  // Tool 2: Mindful Purchase & Impulse Pause
+  const PAUSE_COUNT_KEY = "sacredLight_pauses_v1";
+  const impulseItemInput = document.getElementById("impulseItemInput");
+  const pqGroups = document.querySelectorAll(".pq-choices");
+  const verdictBadge = document.getElementById("verdictBadge");
+  const verdictText = document.getElementById("verdictText");
+  const pledgePauseBtn = document.getElementById("pledgePauseBtn");
+  const pledgeCounter = document.getElementById("pledgeCounter");
+
+  const pauseAnswers = { q1: null, q2: null, q3: null };
+
+  function updatePledgeCountDisplay() {
+    let count = 0;
+    try {
+      count = parseInt(localStorage.getItem(PAUSE_COUNT_KEY) || "0", 10) || 0;
+    } catch (_) {
+      count = 0;
+    }
+    if (pledgeCounter) {
+      pledgeCounter.textContent =
+        count === 1 ? "1 mindful pause taken" : `${count} mindful pauses taken`;
+    }
+  }
+
+  function updatePauseVerdict() {
+    const itemLabel = (impulseItemInput && impulseItemInput.value.trim()) || "this";
+    const answeredCount = Object.values(pauseAnswers).filter(Boolean).length;
+    if (answeredCount === 0) return;
+
+    if (pauseAnswers.q2 === "no" || pauseAnswers.q1 === "no") {
+      verdictBadge.textContent = "🌿 PAUSE & PROTECT YOUR PEACE";
+      verdictText.textContent = `Notice that quietly: “${itemLabel}” looks like noise trying to soothe a tired moment. Close the tab, drink a glass of water, and sleep on it for 48 hours — your peace is worth far more.`;
+    } else if (pauseAnswers.q3 === "yes") {
+      verdictBadge.textContent = "⏳ GIVE IT 48 CALM HOURS";
+      verdictText.textContent = `Even good things feel clearer after two nights of rest. Leave “${itemLabel}” untouched for 48 hours — if it still genuinely serves your simple life, you can choose it without rush.`;
+    } else if (pauseAnswers.q1 === "yes" && pauseAnswers.q2 === "yes" && pauseAnswers.q3 === "no") {
+      verdictBadge.textContent = "✦ INTENTIONAL & MINDFUL";
+      verdictText.textContent = `It sounds like “${itemLabel}” is a genuine, calm need rather than an impulse. Minimalism isn’t owning nothing — it’s choosing consciously what truly serves your life.`;
+    } else {
+      verdictBadge.textContent = "KEEP CHECKING IN";
+      verdictText.textContent = `Answer the remaining question(s) above to get a clear, honest reflection on “${itemLabel}.”`;
+    }
+  }
+
+  pqGroups.forEach((group) => {
+    const qKey = group.dataset.q;
+    group.querySelectorAll(".pq-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        group.querySelectorAll(".pq-btn").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        pauseAnswers[qKey] = btn.dataset.val;
+        updatePauseVerdict();
+      });
+    });
+  });
+
+  if (impulseItemInput) {
+    impulseItemInput.addEventListener("input", updatePauseVerdict);
+  }
+
+  if (pledgePauseBtn) {
+    pledgePauseBtn.addEventListener("click", () => {
+      let count = 0;
+      try {
+        count = (parseInt(localStorage.getItem(PAUSE_COUNT_KEY) || "0", 10) || 0) + 1;
+        localStorage.setItem(PAUSE_COUNT_KEY, String(count));
+      } catch (_) {
+        count = 1;
+      }
+      updatePledgeCountDisplay();
+      playSingingBowl(264, 3.2, 0.11);
+      showToast("🪷 48-Hour Pause pledged! Peace over impulse.");
+    });
+  }
+  updatePledgeCountDisplay();
+
+  // Tool 3: Mental Health Check-In Prescriptions
+  const moodRemedies = {
+    overwhelmed: {
+      badge: "1-MINUTE REMEDY • NERVOUS SYSTEM UNWIND",
+      title: "Drop From 10 Things to 1 Single Breath",
+      action: "Unclench your jaw, lower your shoulders two inches, and write only ONE priority for the next hour. Everything else can wait.",
+      quote: "“Less clutter in your room. Less noise in your mind. You only have to live today.”",
+      mode: "breath",
+      cta: "Start 4-4-6 Calm Breath ↑",
+    },
+    drained: {
+      badge: "1-MINUTE REMEDY • SCREEN FATIGUE RECOVERY",
+      title: "Give Your Eyes & Dopamine a Real Rest",
+      action: "Put your phone face-down after starting the timer, gaze 20 feet away toward natural light, and sip plain water slowly.",
+      quote: "“Your body rested, but your mind ran 100 miles across glowing feeds. Stillness heals what scrolling drains.”",
+      mode: "detox",
+      cta: "Start 60-Second Digital Detox ↑",
+    },
+    behind: {
+      badge: "1-MINUTE REMEDY • ANTI-HUSTLE GROUNDING",
+      title: "Step Out of Someone Else’s Race",
+      action: "Name 3 quiet blessings already in your room that money can’t buy — your breath, someone who cares, and the lessons you survived.",
+      quote: "“A river never compares itself to a mountain. Slow mornings cure what endless hustle breaks.”",
+      mode: "agni",
+      cta: "Start Agni Flame Focus ↑",
+    },
+    grounded: {
+      badge: "1-MINUTE REMEDY • PROTECT YOUR STILLNESS",
+      title: "Anchor This Peace Before the Day Speeds Up",
+      action: "Keep one tiny boundary today — no multitasking during meals, and no late-night doomscrolling before sleep.",
+      quote: "“Minimalism isn’t owning nothing. It’s keeping only what protects your peace.”",
+      mode: "agni",
+      cta: "Deepen Stillness With Agni Flame ↑",
+    },
+  };
+
+  const moodCards = document.querySelectorAll(".mood-card");
+  const remedyBadge = document.getElementById("remedyBadge");
+  const remedyTitle = document.getElementById("remedyTitle");
+  const remedyAction = document.getElementById("remedyAction");
+  const remedyQuote = document.getElementById("remedyQuote");
+  const launchRemedyResetBtn = document.getElementById("launchRemedyResetBtn");
+  let recommendedResetMode = "breath";
+
+  function selectMood(moodKey) {
+    const r = moodRemedies[moodKey];
+    if (!r) return;
+    recommendedResetMode = r.mode;
+    remedyBadge.textContent = r.badge;
+    remedyTitle.textContent = r.title;
+    remedyAction.textContent = r.action;
+    remedyQuote.textContent = r.quote;
+    launchRemedyResetBtn.textContent = r.cta;
+  }
+
+  moodCards.forEach((card) => {
+    card.addEventListener("click", () => {
+      moodCards.forEach((c) => c.classList.remove("active"));
+      card.classList.add("active");
+      selectMood(card.dataset.mood);
+    });
+  });
+
+  if (launchRemedyResetBtn) {
+    launchRemedyResetBtn.addEventListener("click", () => {
+      const targetModeBtn = document.querySelector(`.mode-btn[data-mode="${recommendedResetMode}"]`);
+      if (targetModeBtn) targetModeBtn.click();
+      const sanctuaryEl = document.getElementById("sanctuary");
+      if (sanctuaryEl) sanctuaryEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Multi-Series Interactive Anime Story Viewer (5 Series!)
      ------------------------------------------------------------------------ */
   const storySeries = {
+    minimalismBuddha: {
+      heading: "Minimalism, Simple Living & Mental Health — With The Buddha",
+      desc: "Inspired by our Sacred Light community: a 5-part anime conversation on why buying more leaves us empty, and how simple living restores mental peace.",
+      igUrl: "https://www.instagram.com/p/DhjhtgOj2ub/",
+      slides: [
+        {
+          img: "images/day-08-minimalism-buddha/slide-01.jpg",
+          alt: "Slide 1: Young man surrounded by neon shopping bags asking Buddha why we buy more and still feel empty",
+          title: "“Why Do We Buy More and Still Feel Empty?”",
+          quote: "“Buddha… why do we buy more and still feel empty?”",
+          reflection: "A loud world sells you noise every hour. Simple living is the quiet cure for an exhausted modern mind.",
+        },
+        {
+          img: "images/day-08-minimalism-buddha/slide-02.jpg",
+          alt: "Slide 2: Buddha pouring warm golden tea while neon rain falls outside",
+          title: "A Noisy World Profits When You Feel Not Enough",
+          quote: "“They sell you a new purchase to cure a tiredness only stillness can heal.”",
+          reflection: "Once you see how advertising feeds restlessness, you stop mistaking shopping carts for self-care.",
+        },
+        {
+          img: "images/day-08-minimalism-buddha/slide-03.jpg",
+          alt: "Slide 3: Golden Zen ribbons sweeping ghostly clutter out of a sunlit minimalist room",
+          title: "Less Clutter in Your Room. Less Noise in Your Mind.",
+          quote: "“Minimalism isn’t owning nothing. It’s keeping only what protects your peace.”",
+          reflection: "Clear one desk, mute one noisy app, and feel your breathing immediately grow deeper.",
+        },
+        {
+          img: "images/day-08-minimalism-buddha/slide-04.jpg",
+          alt: "Slide 4: Young man sipping warm morning tea peacefully on a sunrise balcony beside the Buddha",
+          title: "Simple Living = Mental Health",
+          quote: "“Slow mornings cure what endless hustle breaks. Quiet tea, real sleep, honest friends — the richest things were never for sale.”",
+          reflection: "True wealth in 2027 isn’t speed or status — it’s an unhurried morning and a calm nervous system.",
+        },
+        {
+          img: "images/day-08-minimalism-buddha/slide-05.jpg",
+          alt: "Slide 5: Young man and Buddha walking peacefully along a sunlit lakeside path into 2027",
+          title: "Carry This Into 2027",
+          quote: "“Own less. Stress less. Live more deeply. You don’t need a louder 2027 — you need a lighter, quieter one.”",
+          reflection: "Save this series for your 2027 reset, and try our Simple Living Toolkit above whenever life feels loud.",
+        },
+      ],
+    },
     radhaKrishna: {
       heading: "Radha × Krishna — Morning Conversation",
       desc: "Swipe through our 5-part Attack-on-Titan-style anime conversation by the Yamuna on true love, letting go of attachment, and finding calm.",
@@ -535,7 +871,7 @@
   const prevSlideBtn = document.getElementById("prevSlideBtn");
   const nextSlideBtn = document.getElementById("nextSlideBtn");
 
-  let activeSeriesKey = "radhaKrishna";
+  let activeSeriesKey = "minimalismBuddha";
   let slideIndex = 0;
 
   function loadSeries(key) {
@@ -613,12 +949,30 @@
     }
   }, { passive: true });
 
-  loadSeries("radhaKrishna");
+  loadSeries("minimalismBuddha");
 
   /* ------------------------------------------------------------------------
      5. Daily Wisdom Card Generator + 1-Click Share Copy
      ------------------------------------------------------------------------ */
   const wisdomDeck = [
+    {
+      source: "SIMPLE LIVING • THE BUDDHA",
+      tamil: "",
+      quote: "“Minimalism isn’t owning nothing. It’s keeping only what protects your peace.”",
+      takeaway: "Remove one unnecessary distraction today and feel your mind breathe easier.",
+    },
+    {
+      source: "THIRUKKURAL • KURAL 363 (MINIMALISM)",
+      tamil: "வேண்டாமை அன்ன விழுச்செல்வம் ஈண்டில்லை",
+      quote: "“There is no greater wealth on Earth than needing very little.”",
+      takeaway: "The less a noisy world can tempt you with, the freer your mental health becomes.",
+    },
+    {
+      source: "SACRED LIGHT • 2027 MENTAL PEACE",
+      tamil: "",
+      quote: "“Slow mornings cure what endless hustle breaks. The richest things in life were never for sale.”",
+      takeaway: "Protect quiet tea, real sleep, and honest conversations this week.",
+    },
     {
       source: "BHAGAVAD GITA 2.47",
       tamil: "",
@@ -711,6 +1065,8 @@
     renderWisdom(wisdomIndex);
   });
 
+  renderWisdom(0);
+
   copyWisdomBtn.addEventListener("click", async () => {
     const item = wisdomDeck[wisdomIndex];
     const text = [
@@ -730,9 +1086,33 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. Five Pillars Interactive Explorer
+     6. Six Pillars Interactive Explorer (Includes Simple Living & Mental Health!)
      ------------------------------------------------------------------------ */
   const pillarsData = {
+    minimalism: {
+      title: "Pillar 6 — Minimalism, Simple Living & Mental Health",
+      sub: "Finding Calm Freedom Inside an Ever-Changing, Noisy World",
+      items: [
+        {
+          name: "🌿 Aparigraha (Non-Accumulation)",
+          body: "Ancient yogic minimalism teaches that holding only what you truly use frees your energy from maintenance, debt, and silent clutter anxiety.",
+        },
+        {
+          name: "📵 Anti-Noise Digital Boundaries",
+          body: "Your attention is sacred. Muting promo alerts, unfollowing comparison feeds, and guarding the first 20 minutes of your morning restores deep mental health.",
+        },
+        {
+          name: "🍵 Slow Living Over Hustle Culture",
+          body: "You are a human being, not a productivity machine. Quiet tea, real sleep, sunlight, and unhurried friendships heal burnout faster than any purchase.",
+        },
+        {
+          name: "⚖️ Enoughness (Santosha)",
+          body: "Contentment isn’t giving up on growth — it’s refusing to let advertisements convince you that your peace begins only after the next upgrade.",
+        },
+      ],
+      tamilNote:
+        "“வேண்டாமை அன்ன விழுச்செல்வம் ஈண்டில்லை” — திருக்குறள் 363. (தேவையற்ற ஆசைகளைக் குறைத்து எளிமையாக வாழ்வதை விட உயர்ந்த செல்வம் இந்த உலகில் வேறில்லை.)",
+    },
     clock: {
       title: "Pillar 1 — The Sacred Clock",
       sub: "Aligning Your 2026 Day With Nature’s Quietest Hours",
@@ -881,7 +1261,7 @@
     });
   });
 
-  renderPillar("clock");
+  renderPillar("minimalism");
 
   /* ------------------------------------------------------------------------
      7. Gallery Filter (All / Reels & Shorts / Quote Cards)

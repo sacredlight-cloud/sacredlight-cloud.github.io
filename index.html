@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sacred Light — 30 Seconds of Stillness for the 2026 Mind</title>
-  <meta name="description" content="Pause. Breathe. Remember your own peace. Daily 30-second meditation resets, Agni Trataka, Tamil & Vedic wisdom, Bhagavad Gita, Bible, Quran, Buddha & Mahakavi Bharathiyar." />
+  <title>Sacred Light — Stillness, Minimalism &amp; Mental Peace (2026–2027)</title>
+  <meta name="description" content="Pause. Breathe. Own less and live more deeply. Daily 30-second meditation resets, Simple Living &amp; Mental Health toolkit, Agni Trataka, Tamil &amp; Vedic wisdom, Bhagavad Gita, Bible, Quran, Buddha &amp; Mahakavi Bharathiyar." />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sacredlight-cloud.github.io/" />
-  <meta property="og:title" content="Sacred Light — 30 Seconds of Stillness" />
-  <meta property="og:description" content="A quiet sanctuary for the distracted 2026 mind. Try our interactive 30-second breathing & Agni flame reset, Krishna stories, and daily universal wisdom." />
+  <meta property="og:title" content="Sacred Light — Stillness, Minimalism &amp; Mental Peace" />
+  <meta property="og:description" content="A quiet sanctuary for a loud world. Try our 30-second calm reset, Simple Living &amp; Mental Health toolkit, anime stories, and daily universal wisdom." />
   <meta property="og:image" content="https://sacredlight-cloud.github.io/images/og-banner.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0B1026" />
@@ -25,6 +25,9 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Subtle Scroll Progress Thread -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <!-- Ambient Fireflies Background -->
   <canvas id="fireflyCanvas" aria-hidden="true"></canvas>
 
@@ -35,15 +38,16 @@
         <img src="images/logo.png" alt="Sacred Light Lotus Diya Logo" class="brand-logo" width="40" height="40" />
         <div class="brand-text">
           <span class="brand-name">SACRED LIGHT</span>
-          <span class="brand-sub">Stillness Sanctuary • 2026</span>
+          <span class="brand-sub">Stillness &amp; Simple Living • 2027</span>
         </div>
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#sanctuary">30s Reset</a>
-        <a href="#krishna-story">Krishna Story</a>
-        <a href="#wisdom">Daily Wisdom</a>
-        <a href="#pillars">5 Pillars</a>
+        <a href="#simple-living">Simple Living</a>
+        <a href="#krishna-story">Stories</a>
+        <a href="#wisdom">Wisdom</a>
+        <a href="#pillars">6 Pillars</a>
         <a href="#gallery">Posts</a>
       </nav>
 
@@ -61,12 +65,13 @@
           <img src="images/logo.png" alt="Sacred Light Emblem" class="hero-logo" width="96" height="96" />
         </div>
 
-        <p class="eyebrow">✦ A QUIET SANCTUARY FOR THE DISTRACTED 2026 MIND ✦</p>
+        <p class="eyebrow">✦ A QUIET SANCTUARY FOR A LOUD, FAST WORLD ✦</p>
         <h1 class="hero-title">Pause. Breathe.<br /><span class="text-gold">Remember your own peace.</span></h1>
         <p class="hero-subtitle">
-          In a world of endless scrolling and evening anxiety, we bring timeless spiritual wisdom —
+          In a world of endless scrolling, consumer noise, and evening anxiety, we bring
+          <strong>minimalism, simple living, mental peace</strong> &amp; timeless wisdom —
           <strong>Brahma Muhurtham, Agni, Bharathiyar, Gita, Bible, Quran &amp; Buddha</strong> —
-          into calm, 30-second daily resets.
+          into calm daily resets.
         </p>
 
         <!-- Primary Link-in-Bio Action Buttons -->
@@ -108,8 +113,8 @@
           <p class="section-kicker">PILLAR 5 • LIVE INTERACTIVE PRACTICE</p>
           <h2>The 30-Second Sanctuary</h2>
           <p class="section-desc">
-            Feeling overwhelmed right now? Put down your rush for just 30 seconds. Choose a guided
-            <strong>4-4-6 Nervous System Breath</strong> or <strong>Agni Trataka (Sacred Flame Focus)</strong>.
+            Feeling overwhelmed right now? Put down your rush for just 30–60 seconds. Choose a guided
+            <strong>4-4-6 Nervous System Breath</strong>, <strong>Agni Trataka (Sacred Flame Focus)</strong>, or a <strong>60-Second Digital Detox</strong>.
           </p>
         </div>
 
@@ -120,6 +125,9 @@
             </button>
             <button type="button" class="mode-btn" data-mode="agni" role="tab" aria-selected="false">
               🪔 Agni Flame Focus
+            </button>
+            <button type="button" class="mode-btn" data-mode="detox" role="tab" aria-selected="false">
+              🌿 60s Digital Detox
             </button>
           </div>
 
@@ -161,26 +169,238 @@
       </div>
     </section>
 
+    <!-- NEW: Simple Living & Mental Health Toolkit (Community Requested!) -->
+    <section id="simple-living" class="section simple-living-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">COMMUNITY REQUESTED • MINIMALISM &amp; MENTAL HEALTH</p>
+          <h2>Simple Living Toolkit for a Loud World</h2>
+          <p class="section-desc">
+            Inspired directly by our Sacred Light community: quiet practical tools to resist consumer noise,
+            declutter your mind, and protect your mental peace every day.
+          </p>
+        </div>
+
+        <div class="toolkit-card">
+          <div class="toolkit-tabs" role="tablist" aria-label="Simple Living Tools">
+            <button type="button" class="toolkit-tab active" data-tool="declutter" role="tab" aria-selected="true">
+              🌿 5-Min Mind Declutter
+            </button>
+            <button type="button" class="toolkit-tab" data-tool="pause" role="tab" aria-selected="false">
+              ⚖️ Mindful Purchase Pause
+            </button>
+            <button type="button" class="toolkit-tab" data-tool="checkin" role="tab" aria-selected="false">
+              🧠 Mental Health Check-In
+            </button>
+          </div>
+
+          <!-- Tool 1: 5-Minute Mind & Digital Declutter Checklist -->
+          <div class="tool-panel active" id="tool-declutter" role="tabpanel">
+            <div class="declutter-header">
+              <div>
+                <h3>Today’s Lightness Reset</h3>
+                <p>Check off small acts of simple living — saved privately in your browser.</p>
+              </div>
+              <div class="lightness-meter" aria-live="polite">
+                <span class="meter-label" id="declutterCount">0 / 6 Lighter</span>
+                <div class="meter-track">
+                  <div class="meter-fill" id="declutterBar" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="declutter-list" id="declutterList">
+              <label class="declutter-item">
+                <input type="checkbox" data-key="mutePromos" />
+                <span class="check-visual" aria-hidden="true"></span>
+                <span class="check-copy">
+                  <strong>Mute shopping &amp; promo notifications</strong>
+                  <small>Silence apps that profit when you feel “not enough.”</small>
+                </span>
+              </label>
+
+              <label class="declutter-item">
+                <input type="checkbox" data-key="clearSurface" />
+                <span class="check-visual" aria-hidden="true"></span>
+                <span class="check-copy">
+                  <strong>Clear one flat surface in your room</strong>
+                  <small>Less clutter in your view = instant relief for your nervous system.</small>
+                </span>
+              </label>
+
+              <label class="declutter-item">
+                <input type="checkbox" data-key="morningNoPhone" />
+                <span class="check-visual" aria-hidden="true"></span>
+                <span class="check-copy">
+                  <strong>Protect your first 20 morning minutes phone-free</strong>
+                  <small>Greet your own breath and tea before greeting 50 strangers’ lives.</small>
+                </span>
+              </label>
+
+              <label class="declutter-item">
+                <input type="checkbox" data-key="closeTabs" />
+                <span class="check-visual" aria-hidden="true"></span>
+                <span class="check-copy">
+                  <strong>Close unused browser &amp; shopping-cart tabs</strong>
+                  <small>Every open tab silently pulls on your mental bandwidth.</small>
+                </span>
+              </label>
+
+              <label class="declutter-item">
+                <input type="checkbox" data-key="unfollowNoise" />
+                <span class="check-visual" aria-hidden="true"></span>
+                <span class="check-copy">
+                  <strong>Unfollow 3 accounts that trigger comparison</strong>
+                  <small>Curate your feed like you curate your living room.</small>
+                </span>
+              </label>
+
+              <label class="declutter-item">
+                <input type="checkbox" data-key="slowMoment" />
+                <span class="check-visual" aria-hidden="true"></span>
+                <span class="check-copy">
+                  <strong>Enjoy one thing slowly without multitasking</strong>
+                  <small>Warm tea, a quiet walk, or real sleep — the richest things were never for sale.</small>
+                </span>
+              </label>
+            </div>
+
+            <div class="declutter-footer">
+              <p class="declutter-status" id="declutterStatus">Start with just one small step — peace grows in tiny shifts.</p>
+              <button type="button" id="resetDeclutterBtn" class="btn btn-outline btn-sm">Reset Today’s List</button>
+            </div>
+          </div>
+
+          <!-- Tool 2: Mindful Purchase & Impulse Pause -->
+          <div class="tool-panel" id="tool-pause" role="tabpanel" hidden>
+            <div class="pause-intro">
+              <h3>Before You Buy or Chase “More” — Pause 30 Seconds</h3>
+              <p>A fast capitalist world turns temporary stress into impulse clicks. Test an urge quietly below (100% private — stays on your device).</p>
+            </div>
+
+            <div class="pause-input-wrap">
+              <label for="impulseItemInput" class="pause-label">Optional: What are you tempted to buy or upgrade right now?</label>
+              <input type="text" id="impulseItemInput" class="pause-input" placeholder="e.g., new gadget, late-night order, another subscription…" maxlength="80" />
+            </div>
+
+            <div class="pause-questions">
+              <div class="pq-row">
+                <p><strong>1.</strong> Will this still genuinely improve my peace <strong>30 days from now</strong>?</p>
+                <div class="pq-choices" data-q="q1">
+                  <button type="button" class="pq-btn" data-val="yes">Yes, truly</button>
+                  <button type="button" class="pq-btn" data-val="no">Probably not</button>
+                </div>
+              </div>
+
+              <div class="pq-row">
+                <p><strong>2.</strong> Am I choosing this from <strong>calm clarity</strong> — not boredom, stress, or comparing myself to others?</p>
+                <div class="pq-choices" data-q="q2">
+                  <button type="button" class="pq-btn" data-val="yes">From calm</button>
+                  <button type="button" class="pq-btn" data-val="no">From stress/noise</button>
+                </div>
+              </div>
+
+              <div class="pq-row">
+                <p><strong>3.</strong> Could I happily <strong>wait 48 hours</strong> and check if I still care after a good night’s sleep?</p>
+                <div class="pq-choices" data-q="q3">
+                  <button type="button" class="pq-btn" data-val="yes">I can wait 48h</button>
+                  <button type="button" class="pq-btn" data-val="no">Urgent real need</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pause-verdict" id="pauseVerdict">
+              <span class="verdict-badge" id="verdictBadge">BUDDHA’S SIMPLE RULE</span>
+              <p id="verdictText">Answer the 3 quiet questions above to see whether this purchase serves your peace — or just feeds the noise.</p>
+              <div class="pause-actions">
+                <button type="button" id="pledgePauseBtn" class="btn btn-gold btn-sm">🪷 Pledge a 48-Hour Pause</button>
+                <span class="pledge-counter" id="pledgeCounter">0 mindful pauses taken</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tool 3: Mental Health Check-In -->
+          <div class="tool-panel" id="tool-checkin" role="tabpanel" hidden>
+            <div class="checkin-intro">
+              <h3>How Heavy Does Your Mind Feel Right Now?</h3>
+              <p>Tap what feels closest — receive a 1-minute simple-living remedy tailored to your nervous system.</p>
+            </div>
+
+            <div class="mood-grid" role="group" aria-label="Select your current state of mind">
+              <button type="button" class="mood-card active" data-mood="overwhelmed">
+                <span class="mood-emoji" aria-hidden="true">🌪️</span>
+                <strong>Overwhelmed &amp; Noisy</strong>
+                <small>Too many tasks, tabs, and worries at once</small>
+              </button>
+
+              <button type="button" class="mood-card" data-mood="drained">
+                <span class="mood-emoji" aria-hidden="true">📱</span>
+                <strong>Screen-Drained</strong>
+                <small>Body rested, but eyes and mind feel fried</small>
+              </button>
+
+              <button type="button" class="mood-card" data-mood="behind">
+                <span class="mood-emoji" aria-hidden="true">😔</span>
+                <strong>Feeling “Behind”</strong>
+                <small>Comparing your pace to a loud hustle world</small>
+              </button>
+
+              <button type="button" class="mood-card" data-mood="grounded">
+                <span class="mood-emoji" aria-hidden="true">🌱</span>
+                <strong>Calm &amp; Grounded</strong>
+                <small>Want to protect and deepen this quiet</small>
+              </button>
+            </div>
+
+            <div class="remedy-box" id="remedyBox">
+              <div class="remedy-meta">
+                <span class="slide-badge" id="remedyBadge">1-MINUTE REMEDY • NERVOUS SYSTEM UNWIND</span>
+                <h4 id="remedyTitle">Drop From 10 Things to 1 Single Breath</h4>
+              </div>
+              <div class="remedy-steps">
+                <div class="remedy-pill">
+                  <span class="remedy-kicker">DO THIS NOW (20s)</span>
+                  <p id="remedyAction">Unclench your jaw, lower your shoulders two inches, and write only ONE priority for the next hour.</p>
+                </div>
+                <div class="remedy-pill">
+                  <span class="remedy-kicker">QUIET ANCHOR</span>
+                  <p id="remedyQuote">“Less clutter in your room. Less noise in your mind. You only have to live today.”</p>
+                </div>
+              </div>
+              <div class="remedy-cta">
+                <button type="button" id="launchRemedyResetBtn" class="btn btn-gold btn-sm">
+                  Start Recommended Reset in Sanctuary ↑
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Featured Animated Story Carousels -->
     <section id="krishna-story" class="section story-section">
       <div class="container">
         <div class="section-head">
-          <p class="section-kicker">FEATURED ANIMATED SERIES • DAY 5 &amp; DAY 6</p>
-          <h2 id="storySeriesHeading">5 Bhagavad Gita Lessons to Carry Into 2027</h2>
+          <p class="section-kicker">FEATURED ANIME STORIES • 5 INTERACTIVE SERIES</p>
+          <h2 id="storySeriesHeading">Minimalism, Simple Living &amp; Mental Health — With The Buddha</h2>
           <p class="section-desc" id="storySeriesDesc">
-            Swipe through our 6-part Attack-on-Titan-style anime Krishna series — or switch to our Krishna &amp; The Boy story below.
+            Swipe through our brand-new 5-slide Demon Slayer × Makoto Shinkai anime conversation — or switch between all 5 Sacred Light stories below.
           </p>
         </div>
 
         <div class="series-switch" role="tablist" aria-label="Choose Animated Series">
-          <button type="button" class="series-btn active" data-series="radhaKrishna" role="tab" aria-selected="true">
-            🦚 Radha × Krishna (AOT Anime)
+          <button type="button" class="series-btn active" data-series="minimalismBuddha" role="tab" aria-selected="true">
+            🌿 Minimalism × Buddha
+          </button>
+          <button type="button" class="series-btn" data-series="radhaKrishna" role="tab" aria-selected="false">
+            🦚 Radha × Krishna (AOT)
           </button>
           <button type="button" class="series-btn" data-series="buddha2026" role="tab" aria-selected="false">
             🪷 2026 Girl × Buddha
           </button>
           <button type="button" class="series-btn" data-series="gita2027" role="tab" aria-selected="false">
-            ⚔️ 5 Gita Lessons for 2027
+            ⚔️ 5 Gita Lessons 2027
           </button>
           <button type="button" class="series-btn" data-series="krishnaBoy" role="tab" aria-selected="false">
             🪔 Krishna &amp; The Boy
@@ -212,11 +432,11 @@
               Swipe through all 6 continuous anime scenes to carry timeless Bhagavad Gita clarity into the new year.
             </p>
             <div class="story-cta-row">
-              <a id="storyIgLink" href="https://www.instagram.com/p/DheVZ-Cj8Rn/" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+              <a id="storyIgLink" href="https://www.instagram.com/p/DhjhtgOj2ub/" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
                 Save &amp; Share on Instagram ↗
               </a>
-              <a href="https://www.instagram.com/reel/DhdTJxmvkO_/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-                Watch Krishna Reel ↗
+              <a id="storySecondaryLink" href="https://www.instagram.com/reel/DhiBY4vsNZH/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                Watch Latest Anime Reel ↗
               </a>
             </div>
           </div>
@@ -250,19 +470,20 @@
       </div>
     </section>
 
-    <!-- The Five Core Pillars -->
+    <!-- The Six Core Pillars -->
     <section id="pillars" class="section pillars-section">
       <div class="container">
         <div class="section-head">
           <p class="section-kicker">OUR LIVING KNOWLEDGE VAULT</p>
-          <h2>The Five Pillars of Sacred Light</h2>
+          <h2>The Six Pillars of Sacred Light</h2>
           <p class="section-desc">
-            Timeless ancient practices translated into calm, practical daily rituals for modern life in 2026.
+            Timeless ancient practices + modern minimalism translated into calm, practical daily rituals for 2027.
           </p>
         </div>
 
-        <div class="pillar-tabs" role="tablist" aria-label="Five Content Pillars">
-          <button type="button" class="pillar-tab active" data-pillar="clock" role="tab" aria-selected="true">1. Sacred Clock</button>
+        <div class="pillar-tabs" role="tablist" aria-label="Six Content Pillars">
+          <button type="button" class="pillar-tab active" data-pillar="minimalism" role="tab" aria-selected="true">✦ Simple Living</button>
+          <button type="button" class="pillar-tab" data-pillar="clock" role="tab" aria-selected="false">1. Sacred Clock</button>
           <button type="button" class="pillar-tab" data-pillar="being" role="tab" aria-selected="false">2. Agni &amp; Elements</button>
           <button type="button" class="pillar-tab" data-pillar="rivers" role="tab" aria-selected="false">3. Universal Scriptures</button>
           <button type="button" class="pillar-tab" data-pillar="bharathiyar" role="tab" aria-selected="false">4. Bharathiyar</button>
@@ -293,10 +514,32 @@
         </div>
 
         <div class="gallery-grid" id="galleryGrid">
+          <a href="https://www.instagram.com/p/DhjhtgOj2ub/" target="_blank" rel="noopener noreferrer" class="post-card" data-type="quote">
+            <div class="post-thumb">
+              <img src="images/day-08-minimalism-buddha/slide-01.jpg" alt="Minimalism, Simple Living and Mental Health With The Buddha 5-slide anime carousel" loading="lazy" />
+              <span class="post-tag tag-gold">New • Minimalism</span>
+            </div>
+            <div class="post-meta">
+              <h3>Minimalism × Buddha • Simple Living</h3>
+              <span>Read on Instagram ↗</span>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/reel/DhiBY4vsNZH/" target="_blank" rel="noopener noreferrer" class="post-card" data-type="video">
+            <div class="post-thumb">
+              <img src="images/radhakrishna-reel-cover.jpg" alt="Radha and Krishna AOT anime animated Reel" loading="lazy" />
+              <span class="post-tag tag-gold">New • Animated Reel</span>
+            </div>
+            <div class="post-meta">
+              <h3>Radha × Krishna • Animated Short</h3>
+              <span>Watch Reel on Instagram ↗</span>
+            </div>
+          </a>
+
           <a href="https://www.instagram.com/p/DhhBx9eDAb_/" target="_blank" rel="noopener noreferrer" class="post-card" data-type="quote">
             <div class="post-thumb">
               <img src="images/radhakrishna-01.jpg" alt="Radha and Krishna AOT-style anime 5-slide morning conversation" loading="lazy" />
-              <span class="post-tag tag-gold">New • Radha × Krishna</span>
+              <span class="post-tag">5-Slide Anime</span>
             </div>
             <div class="post-meta">
               <h3>Radha × Krishna • True Love &amp; Peace</h3>
@@ -307,7 +550,7 @@
           <a href="https://www.instagram.com/p/DhfgTE5Ccf_/" target="_blank" rel="noopener noreferrer" class="post-card" data-type="quote">
             <div class="post-thumb">
               <img src="images/buddha2026-01.jpg" alt="A 2026 Evening With The Buddha 5-slide anime conversation" loading="lazy" />
-              <span class="post-tag tag-gold">New • 5-Slide Buddha</span>
+              <span class="post-tag">5-Slide Buddha</span>
             </div>
             <div class="post-meta">
               <h3>A 2026 Girl Talking With Buddha</h3>
@@ -318,7 +561,7 @@
           <a href="https://www.instagram.com/p/DheVZ-Cj8Rn/" target="_blank" rel="noopener noreferrer" class="post-card" data-type="quote">
             <div class="post-thumb">
               <img src="images/gita2027-01.jpg" alt="5 Bhagavad Gita Lessons to Carry Into 2027 anime carousel" loading="lazy" />
-              <span class="post-tag tag-gold">New • 6-Slide Anime</span>
+              <span class="post-tag">6-Slide Anime</span>
             </div>
             <div class="post-meta">
               <h3>5 Gita Lessons to Carry Into 2027</h3>
@@ -329,7 +572,7 @@
           <a href="https://www.instagram.com/reel/DhdTJxmvkO_/" target="_blank" rel="noopener noreferrer" class="post-card" data-type="video">
             <div class="post-thumb">
               <img src="images/post-krishna-reel.jpg" alt="Krishna and the worried boy animated Reel" loading="lazy" />
-              <span class="post-tag tag-gold">New • Animated Reel</span>
+              <span class="post-tag tag-gold">Animated Reel</span>
             </div>
             <div class="post-meta">
               <h3>What Krishna Told a Worried Boy</h3>
@@ -428,19 +671,20 @@
       </div>
     </section>
 
-    <!-- 2026 Digital Sanctuary Kit Preview (Monetization Ready) -->
+    <!-- 2027 Digital Sanctuary Kit Preview (Monetization Ready) -->
     <section id="kit" class="section kit-section">
       <div class="container">
         <div class="kit-card">
           <div class="kit-copy">
             <p class="section-kicker">COMING SOON • DIGITAL SANCTUARY</p>
-            <h2>The 2026 Digital Sanctuary Kit</h2>
+            <h2>The 2027 Simple Living &amp; Stillness Kit</h2>
             <p>
-              Take stillness offline. A calm printable &amp; mobile bundle crafted for busy minds starting fresh in 2027:
+              Take stillness offline. A calm printable &amp; mobile bundle crafted for busy minds choosing a lighter, quieter 2027:
             </p>
             <ul class="kit-list">
+              <li>✦ <strong>Minimalist 2027 Declutter &amp; Anti-Hustle Workbook</strong> (Digital Detox + Simple Living Checklist)</li>
               <li>✦ <strong>Brahma Muhurtham 48-Min Morning Tracker</strong> &amp; 6 PM Sayaratchai Checklist</li>
-              <li>✦ <strong>30-Day Anxiety Reset Journal</strong> (Gita • Bible • Quran • Buddha • Bharathiyar)</li>
+              <li>✦ <strong>30-Day Mental Peace Journal</strong> (Gita • Bible • Quran • Buddha • Bharathiyar)</li>
               <li>✦ <strong>7-Chakra Minimalist Phone Wallpapers</strong> in Twilight Indigo &amp; Agni Gold</li>
               <li>✦ <strong>5-Minute Guided Audio Bell &amp; Bansuri Flute Pack</strong> (offline MP3)</li>
             </ul>
@@ -454,7 +698,7 @@
             </div>
           </div>
           <div class="kit-visual">
-            <img src="images/post-krishna-reel.jpg" alt="Sacred Light Animated Cover Preview" loading="lazy" />
+            <img src="images/day-08-minimalism-buddha/slide-01.jpg" alt="Sacred Light Minimalism and Mental Health 2027 Preview" loading="lazy" />
           </div>
         </div>
       </div>
