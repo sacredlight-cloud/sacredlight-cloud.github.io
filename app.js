@@ -628,9 +628,135 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Multi-Series Interactive Anime Story Viewer (5 Series!)
+     4. Multi-Series Interactive Story & Poster Viewer (7 Series!)
      ------------------------------------------------------------------------ */
   const storySeries = {
+    newLight2027: {
+      heading: "2027 New Light — 10 Collectible Posters",
+      desc: "Swipe through our zero-clutter 10-slide New Year’s Eve series on protecting your peace, real inner values, and choosing stillness in 2027.",
+      igUrl: "https://www.instagram.com/p/DhmFfL-DcPy/",
+      slides: [
+        {
+          img: "images/day-09-2027-new-light/slide-01.jpg",
+          alt: "Slide 1: Illuminated parchment artwork of a meditating woman with glowing chakras beneath a full moon",
+          title: "Your Light Triggers Unhealed Noise",
+          quote: "“Your light is gonna irritate a lot of unhealed people.”",
+          reflection: "Growing calmer and more honest often acts as a mirror for others. Keep shining gently — step into 2027 lighter.",
+        },
+        {
+          img: "images/day-09-2027-new-light/slide-02.jpg",
+          alt: "Slide 2: Meditating woman seated under an ornate stone archway with books, candle, and brass sphere",
+          title: "Guard Your Access in 2027",
+          quote: "“Protect Your Energy. Not Everyone Deserves Access to Your Light.”",
+          reflection: "Kindness never means keeping every door open. Peaceful boundaries protect what took you years to heal.",
+        },
+        {
+          img: "images/day-09-2027-new-light/slide-03.jpg",
+          alt: "Slide 3: Vintage illuminated manuscript poster of a woman meditating before a golden sun and open sun-moon book",
+          title: "Heal What You Carry First",
+          quote: "“Heal Yourself First, Because The Energy You Carry Will Always Attract The Life You Live.”",
+          reflection: "Before chasing a brand-new calendar, soften what still hurts inside. Your inner state quietly shapes every room you enter.",
+        },
+        {
+          img: "images/day-09-2027-new-light/slide-04.jpg",
+          alt: "Slide 4: Deep violet cosmic radial light bursting upward with scattered starlight",
+          title: "Hold the Vision",
+          quote: "“Hold the Vision & Trust the Process”",
+          reflection: "Quiet consistency beats rushed panic. Even when results feel invisible, roots are growing underneath.",
+        },
+        {
+          img: "images/day-09-2027-new-light/slide-05.jpg",
+          alt: "Slide 5: Tarot-inspired illustration beside a golden diya, white lilies, and sunrise over hills",
+          title: "Real Spirituality Lives in Character",
+          quote: "“Without inner values, spirituality is just an act.”",
+          reflection: "Rituals and quotes mean nothing without empathy, honesty, and how gently you treat people when nobody is watching.",
+        },
+        {
+          img: "images/day-09-2027-new-light/slide-06.jpg",
+          alt: "Slide 6: Crisp botanical ink print of a woman meditating in a lush green sunlit clearing with ferns and lilies",
+          title: "Choose Calm Company",
+          quote: "“Protect your energy, heal your past, and choose people who add peace, not chaos, to your life.”",
+          reflection: "Notice how your body feels after talking to someone. In 2027, spend more hours around people who let your shoulders drop.",
+        },
+        {
+          img: "images/day-09-2027-new-light/slide-07.jpg",
+          alt: "Slide 7: Cosmic indigo night scene beneath a luminous crescent moon with a glowing floating lotus",
+          title: "Align Your Daily Habits",
+          quote: "“Your Energy Attracts Experiences, People, and Opportunities. Align it with what you truly want.”",
+          reflection: "Your quiet daily choices — what you watch, who you text, how you wake up — build the life waiting for you next year.",
+        },
+        {
+          img: "images/day-09-2027-new-light/slide-08.jpg",
+          alt: "Slide 8: Warm ochre illustration showing a golden stream of awareness connecting a kneeling woman to living nature",
+          title: "Remember You Belong Here",
+          quote: "“Consciousness Connects All of Life. We are not separate from nature, but part of the same living awareness.”",
+          reflection: "Step outside, look at the sky, breathe the same air as the trees — loneliness shrinks the moment you reconnect.",
+        },
+        {
+          img: "images/day-09-2027-new-light/slide-09.jpg",
+          alt: "Slide 9: Soft watercolor dawn scene of a woman in a sage shawl gazing across a still misty lake",
+          title: "Let the Rest Unfold",
+          quote: "“I am learning to protect my peace, and let the rest unfold.”",
+          reflection: "Carry this first gentle 2027 affirmation: do your honest part, guard your quiet, and release the need to control every outcome.",
+        },
+        {
+          img: "images/day-09-2027-new-light/slide-10.jpg",
+          alt: "Slide 10: Soft watercolor sunrise scene of a woman breathing in golden light beside a gently flowing forest stream",
+          title: "Choose Peace in the Unknown",
+          quote: "“I am learning to choose peace, even when life feels uncertain.”",
+          reflection: "True calm doesn’t wait for every answer to arrive first. Welcome 2027 with an open breath and steady light.",
+        },
+      ],
+    },
+    bhriguAnandam: {
+      heading: "Bhrigu × Varuna — The Secret of Anandam (ஆனந்தம்)",
+      desc: "Swipe through our 6-part Attack-on-Titan-style anime retelling of the Taittiriya Upanishad (Bhrigu Valli — பிருகு வல்லி), discovering the 5 layers of life ending in pure Bliss.",
+      igUrl: "https://www.instagram.com/p/DhkvQZJm4Y7/",
+      slides: [
+        {
+          img: "images/day-08-bhrigu-anandam/slide-01.jpg",
+          alt: "Slide 1: Young Bhrigu Maharishi kneeling before Lord Varuna asking for Brahma Gnanam",
+          title: "“Father… Teach Me the Ultimate Truth (Brahman).”",
+          quote: "“Father… teach me the Ultimate Truth (Brahman).” — Varuna replied: “Discover it through Tapas yourself.”",
+          reflection: "True wisdom cannot be borrowed like a fact — Lord Varuna sent his son inward to experience the truth firsthand.",
+        },
+        {
+          img: "images/day-08-bhrigu-anandam/slide-02.jpg",
+          alt: "Slide 2: Bhrigu discovering Annam (Body) and Prana (Breath) through deep meditation",
+          title: "Tapas 1 & 2 • Annam (Body) → Prana (Breath)",
+          quote: "“First he saw Body (Annam). Then he felt Breath (Prana).” — Yet Varuna smiled gently: “Go deeper, Bhrigu.”",
+          reflection: "Food builds the body and breath keeps it alive — yet both are vessels for something much deeper.",
+        },
+        {
+          img: "images/day-08-bhrigu-anandam/slide-03.jpg",
+          alt: "Slide 3: Bhrigu observing the restless currents of Manas (The Mind)",
+          title: "Tapas 3 • Manas (The Mind)",
+          quote: "“He saw the Mind — the shaper of every world. Yet the mind still grows restless. Look deeper still.”",
+          reflection: "Thoughts build both our fears and our courage — which proves you are the observer watching thoughts, not the thoughts themselves.",
+        },
+        {
+          img: "images/day-08-bhrigu-anandam/slide-04.jpg",
+          alt: "Slide 4: Bhrigu awakening luminous Vijnana (Higher Wisdom) beyond restless thought",
+          title: "Tapas 4 • Vijnana (Higher Wisdom)",
+          quote: "“Beyond thought, he awakened Wisdom (Vijnana). Yet one final sacred layer pulsed within. Once more.”",
+          reflection: "Clear discernment cuts straight through ego and distraction — leading to the quietest core of existence.",
+        },
+        {
+          img: "images/day-08-bhrigu-anandam/slide-05.jpg",
+          alt: "Slide 5: Bhrigu returning in luminous calm to Lord Varuna as all outer layers dissolve",
+          title: "When Every Outer Layer Falls Away",
+          quote: "“Father… when all layers fall, only one truth remains — untouched by sorrow.”",
+          reflection: "Not body, not breath, not noisy thinking. Beneath every anxiety lives an unshakable ocean of stillness.",
+        },
+        {
+          img: "images/day-08-bhrigu-anandam/slide-06.jpg",
+          alt: "Slide 6: Radiant golden dawn realization of Anandam (ஆனந்தம்) — Pure Bliss is Brahman",
+          title: "Anandam (ஆனந்தம்) — Pure Bliss Is Brahman",
+          quote: "“From Anandam all beings are born. By Anandam we live. And into Anandam we return.”",
+          reflection: "Joy isn’t something missing outside you — Anandam is your deepest nature, waiting whenever the noise settles.",
+        },
+      ],
+    },
     minimalismBuddha: {
       heading: "Minimalism, Simple Living & Mental Health — With The Buddha",
       desc: "Inspired by our Sacred Light community: a 5-part anime conversation on why buying more leaves us empty, and how simple living restores mental peace.",
@@ -871,7 +997,7 @@
   const prevSlideBtn = document.getElementById("prevSlideBtn");
   const nextSlideBtn = document.getElementById("nextSlideBtn");
 
-  let activeSeriesKey = "minimalismBuddha";
+  let activeSeriesKey = "newLight2027";
   let slideIndex = 0;
 
   function loadSeries(key) {
@@ -949,12 +1075,36 @@
     }
   }, { passive: true });
 
-  loadSeries("minimalismBuddha");
+  loadSeries("newLight2027");
 
   /* ------------------------------------------------------------------------
      5. Daily Wisdom Card Generator + 1-Click Share Copy
      ------------------------------------------------------------------------ */
   const wisdomDeck = [
+    {
+      source: "NEW LIGHT • 2027 AFFIRMATION",
+      tamil: "",
+      quote: "“I am learning to protect my peace, and let the rest unfold.”",
+      takeaway: "You do not have to force every outcome in 2027 — guard your calm and let life meet you halfway.",
+    },
+    {
+      source: "SACRED LIGHT • REAL LIGHT",
+      tamil: "",
+      quote: "“Without inner values, spirituality is just an act.”",
+      takeaway: "Real growth shows up in patience, honesty, and how kindly you treat people on ordinary days.",
+    },
+    {
+      source: "TAITTIRIYA UPANISHAD • பிருகு வல்லி",
+      tamil: "ஆனந்தத்திலிருந்தே உயிர்கள் பிறக்கின்றன • ஆனந்தத்திலேயே இணைகின்றன",
+      quote: "“From Anandam all beings are born. By Anandam we live. And into Anandam we return.”",
+      takeaway: "Look past the body, breath, and restless thoughts — quiet bliss (Anandam) is already your core.",
+    },
+    {
+      source: "WELCOME 2027 • STILLNESS",
+      tamil: "",
+      quote: "“I am learning to choose peace, even when life feels uncertain.”",
+      takeaway: "You don’t need every answer before resting your heart — stillness starts right in the middle of the unknown.",
+    },
     {
       source: "SIMPLE LIVING • THE BUDDHA",
       tamil: "",
@@ -1161,11 +1311,11 @@
     },
     rivers: {
       title: "Pillar 3 — One Truth, Many Rivers",
-      sub: "Universal Wisdom From Gita, Bible, Quran, Buddha & Thirukkural",
+      sub: "Universal Wisdom From Upanishads, Gita, Bible, Quran, Buddha & Thirukkural",
       items: [
         {
-          name: "🪈 Bhagavad Gita",
-          body: "Equanimity (Samatvam) — give your whole heart to righteous action without letting anxiety over outcomes steal your peace.",
+          name: "🪈 Bhagavad Gita & Taittiriya Upanishad",
+          body: "Equanimity (Samatvam) in daily action — and Bhrigu Valli’s five-layer journey past body, breath, mind, and intellect into pure Anandam (ஆனந்தம்).",
         },
         {
           name: "✝️ The Bible",
