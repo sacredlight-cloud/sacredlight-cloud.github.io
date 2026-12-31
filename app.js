@@ -628,9 +628,58 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Multi-Series Interactive Story & Poster Viewer (7 Series!)
+     4. Multi-Series Interactive Story & Poster Viewer (8 Series!)
      ------------------------------------------------------------------------ */
   const storySeries = {
+    nye2027: {
+      heading: "Closing 2026 With Gratitude. Entering 2027 With Power.",
+      desc: "Swipe through our 6-slide New Year’s Eve special — letting go of what drained 2026 and stepping across midnight into pure peace.",
+      igUrl: "https://www.instagram.com/p/DhngF0LkWju/",
+      slides: [
+        {
+          img: "images/day-09-nye-2027/slide-01.jpg",
+          alt: "Slide 1: Misty parchment watercolor art with rearing horse and golden mountain dawn",
+          title: "Closing 2026 With Gratitude",
+          quote: "“Closing 2026 with gratitude. Entering 2027 with power.”",
+          reflection: "Thank everything 2026 taught you, drop the unnecessary weight, and step across midnight grounded and clear.",
+        },
+        {
+          img: "images/day-09-nye-2027/slide-02.jpg",
+          alt: "Slide 2: Vintage pen-and-ink monk pruning dry leaves from a blooming lotus",
+          title: "Evolving Involves Eliminating",
+          quote: "“Evolving involves eliminating.”",
+          reflection: "Growth isn’t adding ten louder goals — it’s gently pruning the habits, noise, and clutter that starve your peace.",
+        },
+        {
+          img: "images/day-09-nye-2027/slide-03.jpg",
+          alt: "Slide 3: Dreamy silver-cream watercolor mist with soaring eagle over sunlit mountains",
+          title: "Start Higher, Not Over",
+          quote: "“I’m not starting over. I’m starting higher.”",
+          reflection: "Nothing you walked through in 2026 was wasted. You enter January 1st carrying wisdom you didn’t have a year ago.",
+        },
+        {
+          img: "images/day-09-nye-2027/slide-04.jpg",
+          alt: "Slide 4: Obsidian glowing emerald-gold and violet energy helix 2027 quiet blueprint",
+          title: "Your 2027 Quiet Blueprint",
+          quote: "“First, clear the noise → calm the mind → heal 2026 → protect your peace → take quiet action → watch 2027 flow.”",
+          reflection: "Save this 6-step progression whenever 2027 feels rushed — inner stillness always comes before outer momentum.",
+        },
+        {
+          img: "images/day-09-nye-2027/slide-05.jpg",
+          alt: "Slide 5: Cosmic twilight meditator with stardust ribbon rising into the night sky",
+          title: "The Simple Peace Test",
+          quote: "“If something is right for you in 2027, it will give you peace — not drain you.”",
+          reflection: "Trust how your nervous system feels around people, habits, and choices — calm clarity is the loudest green light.",
+        },
+        {
+          img: "images/day-09-nye-2027/slide-06.jpg",
+          alt: "Slide 6: Celestial stairway ascending through violet clouds into a golden 2027 sunrise portal",
+          title: "Welcome, 2027",
+          quote: "“Every ending is a doorway to a higher beginning. Welcome, 2027.”",
+          reflection: "Step gently across the threshold into a calmer, brighter, deeply protected year ahead.",
+        },
+      ],
+    },
     newLight2027: {
       heading: "2027 New Light — 10 Collectible Posters",
       desc: "Swipe through our zero-clutter 10-slide New Year’s Eve series on protecting your peace, real inner values, and choosing stillness in 2027.",
@@ -997,7 +1046,7 @@
   const prevSlideBtn = document.getElementById("prevSlideBtn");
   const nextSlideBtn = document.getElementById("nextSlideBtn");
 
-  let activeSeriesKey = "newLight2027";
+  let activeSeriesKey = "nye2027";
   let slideIndex = 0;
 
   function loadSeries(key) {
@@ -1075,12 +1124,24 @@
     }
   }, { passive: true });
 
-  loadSeries("newLight2027");
+  loadSeries("nye2027");
 
   /* ------------------------------------------------------------------------
      5. Daily Wisdom Card Generator + 1-Click Share Copy
      ------------------------------------------------------------------------ */
   const wisdomDeck = [
+    {
+      source: "NEW YEAR’S EVE • WELCOME 2027",
+      tamil: "",
+      quote: "“Every ending is a doorway to a higher beginning. Welcome, 2027.”",
+      takeaway: "Leave behind what drained you in 2026 — carry only what brings peace into the new year.",
+    },
+    {
+      source: "2027 FREQUENCY TEST • SACRED LIGHT",
+      tamil: "",
+      quote: "“Evolving involves eliminating. If it drains you, leave it in 2026. If it brings you peace, carry it into 2027.”",
+      takeaway: "Pruning one draining habit tonight creates space for a calmer January.",
+    },
     {
       source: "NEW LIGHT • 2027 AFFIRMATION",
       tamil: "",
